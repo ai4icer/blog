@@ -23,9 +23,9 @@ a{color:#0b5cad}img{max-width:100%;height:auto}pre{background:#f4f4f4;padding:1e
 def page(title, body):
     return (f"<!DOCTYPE html><html lang='zh-CN'><head><meta charset='utf-8'>"
             f"<meta name='viewport' content='width=device-width,initial-scale=1'>"
-            f"<title>{html.escape(title)} — Hill 的 IC 与 AI 笔记（镜像）</title>"
+            f"<title>{html.escape(title)} — IC 与 AI 笔记（镜像）</title>"
             f"<style>{CSS}</style></head><body>{body}"
-            f"<footer>静态镜像 · 原站 <a href='{BASE}/'>Hill 的 IC 与 AI 笔记</a></footer>"
+            f"<footer>静态镜像 · 原站 <a href='{BASE}/'>IC 与 AI 笔记</a></footer>"
             f"</body></html>")
 
 (REPO/"posts").mkdir(parents=True, exist_ok=True)
@@ -42,15 +42,15 @@ for p in posts:
     (REPO/f"posts/{p['id']}.html").write_text(out, encoding="utf-8")
     items.append(f"<li><span class='meta'>{date}</span> <a href='posts/{p['id']}.html'>{html.escape(title)}</a></li>")
 
-index = page("Hill 的 IC 与 AI 笔记",
-             "<h1>Hill 的 IC 与 AI 笔记</h1>"
+index = page("IC 与 AI 笔记",
+             "<h1>IC 与 AI 笔记</h1>"
              "<p>IC 设计、PLL/ADPLL 与 AI 工具的笔记。静态镜像站，文章同步自原站。</p>"
              f"<ul>{''.join(items)}</ul>"
              "<p>项目：<a href='https://ai4icer.github.io/phase-locked-loop-survey/'>PLL Survey</a> · "
              "<a href='https://github.com/ai4icer'>GitHub</a></p>")
 (REPO/"index.html").write_text(index, encoding="utf-8")
 (REPO/"README.md").write_text(
-    "# Hill 的 IC 与 AI 笔记 — static mirror\n\n"
+    "# IC 与 AI 笔记 — static mirror\n\n"
     "Auto-mirrored from the WordPress blog for fast access via GitHub Pages. "
     "Posts sync daily; original site remains the source of truth.\n",
     encoding="utf-8")

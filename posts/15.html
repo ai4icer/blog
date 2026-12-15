@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang='zh-CN'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>PLL 学习笔记（二）：TDC 与 DTC——测时间与造时间 — Hill 的 IC 与 AI 笔记（镜像）</title><style>body{font-family:Georgia,'Noto Serif SC',serif;max-width:760px;margin:2em auto;padding:0 1em;line-height:1.8;color:#222;background:#fff}
+<!DOCTYPE html><html lang='zh-CN'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>PLL 学习笔记（二）：TDC 与 DTC——测时间与造时间 — IC 与 AI 笔记（镜像）</title><style>body{font-family:Georgia,'Noto Serif SC',serif;max-width:760px;margin:2em auto;padding:0 1em;line-height:1.8;color:#222;background:#fff}
 a{color:#0b5cad}img{max-width:100%;height:auto}pre{background:#f4f4f4;padding:1em;overflow:auto}
 .meta{color:#777;font-size:.9em}h1{line-height:1.4}footer{margin-top:3em;color:#999;font-size:.85em}
 @media(prefers-color-scheme:dark){body{background:#16181d;color:#ddd}pre{background:#222}}</style></head><body><p><a href='../index.html'>← 全部文章</a></p><h1>PLL 学习笔记（二）：TDC 与 DTC——测时间与造时间</h1><p class='meta'>2026-12-13 · <a href='https://karing-node.duckdns.org:8443/?p=15'>原文</a></p><p>TDC 和 DTC 是一对镜像：TDC 把时间差量化成数字码，是 ADPLL 的鉴相器；DTC 把数字码变成 fs 级精确延时，用来在参考路径上抵消小数分频的锯齿相位误差。理解两者的量化与非线性，就理解了分数 PLL 带内相噪与小数杂散的大半来源。</p>
@@ -20,4 +20,4 @@ a{color:#0b5cad}img{max-width:100%;height:auto}pre{background:#f4f4f4;padding:1e
 <li>校准环与主环同速互相打架。</li>
 </ul>
 <p>来源与延伸阅读：本文为个人学习整理，知识框架参考 <a href="https://rf-fieldwork.com/" rel="noopener" target="_blank">RF-FIELDWORK</a> 与 <a href="https://pll-vco-hub.pages.dev/" rel="noopener" target="_blank">PLL-VCO-hub</a> 的公开知识卡片，公式与结论请回原站及原始文献核对。</p>
-<footer>静态镜像 · 原站 <a href='https://karing-node.duckdns.org:8443/'>Hill 的 IC 与 AI 笔记</a></footer></body></html>
+<footer>静态镜像 · 原站 <a href='https://karing-node.duckdns.org:8443/'>IC 与 AI 笔记</a></footer></body></html>

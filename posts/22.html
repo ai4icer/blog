@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang='zh-CN'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>PLL 学习笔记（九）：TDC 死区与 BBPD limit cycle——318fs 残差案例 — Hill 的 IC 与 AI 笔记（镜像）</title><style>body{font-family:Georgia,'Noto Serif SC',serif;max-width:760px;margin:2em auto;padding:0 1em;line-height:1.8;color:#222;background:#fff}
+<!DOCTYPE html><html lang='zh-CN'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>PLL 学习笔记（九）：TDC 死区与 BBPD limit cycle——318fs 残差案例 — IC 与 AI 笔记（镜像）</title><style>body{font-family:Georgia,'Noto Serif SC',serif;max-width:760px;margin:2em auto;padding:0 1em;line-height:1.8;color:#222;background:#fff}
 a{color:#0b5cad}img{max-width:100%;height:auto}pre{background:#f4f4f4;padding:1em;overflow:auto}
 .meta{color:#777;font-size:.9em}h1{line-height:1.4}footer{margin-top:3em;color:#999;font-size:.85em}
 @media(prefers-color-scheme:dark){body{background:#16181d;color:#ddd}pre{background:#222}}</style></head><body><p><a href='../index.html'>← 全部文章</a></p><h1>PLL 学习笔记（九）：TDC 死区与 BBPD limit cycle——318fs 残差案例</h1><p class='meta'>2026-12-13 · <a href='https://karing-node.duckdns.org:8443/?p=22'>原文</a></p><p>线性模型预言总抖动约 93fs，加噪时域模型却给出残余相位误差 rms 318fs。差距不在算错，而在死区：这是 BBPD/TDC 非线性最经典的一课，Greenstreet 的数字 PLL 验证讲座与 3.6GHz BBPLL 系统模型论文都绕不开它。</p>
@@ -11,4 +11,4 @@ a{color:#0b5cad}img{max-width:100%;height:auto}pre{background:#f4f4f4;padding:1e
 <h2>对我项目的修正</h2>
 <p>基线已固定（残差 323fs 重跑复现），Day 4 环路设计必须用等效增益而非标称增益，Day 6 用 DSM 抖动与 DTC 评估死区改善。线性 93fs 只作下限参考，不再当指标汇报。</p>
 <p>文献：Greenstreet《Verification of Analog/Mixed-Signal: Digital PLL》(Stanford FMCAD)；《System Level Model and Design of Digital Bang-Bang PLLs》3.6GHz 系统模型；Perrott 行为级仿真方法论。</p>
-<footer>静态镜像 · 原站 <a href='https://karing-node.duckdns.org:8443/'>Hill 的 IC 与 AI 笔记</a></footer></body></html>
+<footer>静态镜像 · 原站 <a href='https://karing-node.duckdns.org:8443/'>IC 与 AI 笔记</a></footer></body></html>

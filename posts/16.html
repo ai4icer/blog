@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang='zh-CN'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>PLL 学习笔记（三）：ΣΔ 调制与分数杂散治理 — Hill 的 IC 与 AI 笔记（镜像）</title><style>body{font-family:Georgia,'Noto Serif SC',serif;max-width:760px;margin:2em auto;padding:0 1em;line-height:1.8;color:#222;background:#fff}
+<!DOCTYPE html><html lang='zh-CN'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>PLL 学习笔记（三）：ΣΔ 调制与分数杂散治理 — IC 与 AI 笔记（镜像）</title><style>body{font-family:Georgia,'Noto Serif SC',serif;max-width:760px;margin:2em auto;padding:0 1em;line-height:1.8;color:#222;background:#fff}
 a{color:#0b5cad}img{max-width:100%;height:auto}pre{background:#f4f4f4;padding:1em;overflow:auto}
 .meta{color:#777;font-size:.9em}h1{line-height:1.4}footer{margin-top:3em;color:#999;font-size:.85em}
 @media(prefers-color-scheme:dark){body{background:#16181d;color:#ddd}pre{background:#222}}</style></head><body><p><a href='../index.html'>← 全部文章</a></p><h1>PLL 学习笔记（三）：ΣΔ 调制与分数杂散治理</h1><p class='meta'>2026-12-13 · <a href='https://karing-node.duckdns.org:8443/?p=16'>原文</a></p><p>ΣΔ 调制器在分数分频 PLL 里有两种用法：在多模分频器一侧把量化误差整形到高频；或在 DTC 时代把误差预测出来再抵消。理解 q[k] 从哪来、为什么到相位误差时“少一阶”，是杂散治理的起点。</p>
@@ -20,4 +20,4 @@ a{color:#0b5cad}img{max-width:100%;height:auto}pre{background:#f4f4f4;padding:1e
 <li>初值非零改变 MASH 周期，仿真与芯片要一致。</li>
 </ul>
 <p>来源与延伸阅读：本文为个人学习整理，知识框架参考 <a href="https://rf-fieldwork.com/" rel="noopener" target="_blank">RF-FIELDWORK</a> 与 <a href="https://pll-vco-hub.pages.dev/" rel="noopener" target="_blank">PLL-VCO-hub</a> 的公开知识卡片，公式与结论请回原站及原始文献核对。</p>
-<footer>静态镜像 · 原站 <a href='https://karing-node.duckdns.org:8443/'>Hill 的 IC 与 AI 笔记</a></footer></body></html>
+<footer>静态镜像 · 原站 <a href='https://karing-node.duckdns.org:8443/'>IC 与 AI 笔记</a></footer></body></html>

@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang='zh-CN'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>PLL 学习笔记（四）：采样 PLL——没有分频器的反馈 — Hill 的 IC 与 AI 笔记（镜像）</title><style>body{font-family:Georgia,'Noto Serif SC',serif;max-width:760px;margin:2em auto;padding:0 1em;line-height:1.8;color:#222;background:#fff}
+<!DOCTYPE html><html lang='zh-CN'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>PLL 学习笔记（四）：采样 PLL——没有分频器的反馈 — IC 与 AI 笔记（镜像）</title><style>body{font-family:Georgia,'Noto Serif SC',serif;max-width:760px;margin:2em auto;padding:0 1em;line-height:1.8;color:#222;background:#fff}
 a{color:#0b5cad}img{max-width:100%;height:auto}pre{background:#f4f4f4;padding:1em;overflow:auto}
 .meta{color:#777;font-size:.9em}h1{line-height:1.4}footer{margin-top:3em;color:#999;font-size:.85em}
 @media(prefers-color-scheme:dark){body{background:#16181d;color:#ddd}pre{background:#222}}</style></head><body><p><a href='../index.html'>← 全部文章</a></p><h1>PLL 学习笔记（四）：采样 PLL——没有分频器的反馈</h1><p class='meta'>2026-12-13 · <a href='https://karing-node.duckdns.org:8443/?p=17'>原文</a></p><p>采样 PLL（SSPLL）用参考边沿直接采样 VCO 输出波形，反馈里没有分频器。它的卖点是鉴相器/电荷泵噪声不再被 N² 放大，代价是捕获范围窄、需要 FLL 先锁频、参考杂散与 kickback 要专门治理。理解它，先分清三件事：噪声为什么不再乘 N²、采样歧义、以及分数分频时采样点为什么每拍移动。</p>
@@ -18,4 +18,4 @@ a{color:#0b5cad}img{max-width:100%;height:auto}pre{background:#f4f4f4;padding:1e
 </ul>
 <p>发展线：Gao 2009 亚采样、Raczkowski 2015 DTC 分数采样、Markulić 2016 采样器兼 INL 检测、Wu 2019 高线性 RC-DTC 免校准、Wu 2021 双沿减半、Liu 2026 相位选择缩到 1/8。主线始终是让 DTC 更小、更线性、更少校准。</p>
 <p>来源与延伸阅读：本文为个人学习整理，知识框架参考 <a href="https://rf-fieldwork.com/" rel="noopener" target="_blank">RF-FIELDWORK</a> 与 <a href="https://pll-vco-hub.pages.dev/" rel="noopener" target="_blank">PLL-VCO-hub</a> 的公开知识卡片，公式与结论请回原站及原始文献核对。</p>
-<footer>静态镜像 · 原站 <a href='https://karing-node.duckdns.org:8443/'>Hill 的 IC 与 AI 笔记</a></footer></body></html>
+<footer>静态镜像 · 原站 <a href='https://karing-node.duckdns.org:8443/'>IC 与 AI 笔记</a></footer></body></html>
