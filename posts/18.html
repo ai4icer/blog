@@ -1,7 +1,35 @@
-<!DOCTYPE html><html lang='zh-CN'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>PLL 学习笔记（五）：LC VCO 相位噪声与 ISF — IC 与 AI 笔记（镜像）</title><style>body{font-family:Georgia,'Noto Serif SC',serif;max-width:760px;margin:2em auto;padding:0 1em;line-height:1.8;color:#222;background:#fff}
-a{color:#0b5cad}img{max-width:100%;height:auto}pre{background:#f4f4f4;padding:1em;overflow:auto}
-.meta{color:#777;font-size:.9em}h1{line-height:1.4}footer{margin-top:3em;color:#999;font-size:.85em}
-@media(prefers-color-scheme:dark){body{background:#16181d;color:#ddd}pre{background:#222}}</style></head><body><p><a href='../index.html'>← 全部文章</a></p><h1>PLL 学习笔记（五）：LC VCO 相位噪声与 ISF</h1><p class='meta'>2026-12-13 · <a href='https://karing-node.duckdns.org:8443/?p=18'>原文</a></p><p>VCO 是 PLL 里唯一不能靠环路带宽无限压制的噪声源，带外相噪基本由它决定。LC VCO 的设计主线可以压缩成一句话：槽路储能、负电导补损耗、波形整形决定噪声在什么时刻被注入、共模谐振决定二次谐波往哪里走。</p>
+<!DOCTYPE html><html lang='zh-CN'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>PLL 学习笔记（五）：LC VCO 相位噪声与 ISF — IC 与 AI 笔记（镜像）</title><style>
+*{box-sizing:border-box}body{font-family:-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;margin:0;background:#f4f6fb;color:#26304d;line-height:1.7}
+a{color:#d6336c;text-decoration:none}img{max-width:100%;height:auto}pre{background:#f4f4f4;padding:1em;overflow:auto;border-radius:10px}
+.wrap{max-width:1140px;margin:0 auto;padding:0 18px 40px}
+header.site{background:linear-gradient(135deg,#2b3a67,#7a4a8c 60%,#d6336c);color:#fff;padding:56px 18px 44px;text-align:center}
+header.site h1{margin:0;font-size:2rem}header.site p{opacity:.9;margin:.5em 0 0}
+.meta{color:#7a86a8;font-size:.88em}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 6px}
+.chip{border:1px solid rgba(214,51,108,.45);background:rgba(214,51,108,.08);border-radius:999px;padding:5px 14px;font-size:13px;font-weight:700;cursor:pointer;color:inherit}
+.chip.on,.chip:hover{background:linear-gradient(135deg,#ff7aa2,#ffb36b);color:#fff}
+.rec{margin:20px 0}.rec .card{display:flex;flex-direction:column}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:22px}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.grid{grid-template-columns:1fr}}
+.card{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 8px 28px rgba(30,40,90,.13);transition:transform .3s,box-shadow .3s;display:flex;flex-direction:column}
+.card:hover{transform:translateY(-6px);box-shadow:0 18px 42px rgba(214,51,108,.22)}
+.cover{min-height:150px;display:flex;align-items:flex-end;padding:16px;position:relative}
+.rec .cover{min-height:220px}
+.cover .ico{position:absolute;top:14px;right:18px;font-size:2.2rem;opacity:.9}
+.cover h2,.cover h3{color:#fff;margin:0;font-size:1.12rem;line-height:1.45;text-shadow:0 2px 10px rgba(0,0,0,.35)}
+.rec .cover h2{font-size:1.55rem}
+.body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.summary{color:#4a5578;font-size:.94rem;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;margin:0}
+.badges{display:flex;flex-wrap:wrap;gap:6px}
+.badge{font-size:11.5px;font-weight:700;border-radius:999px;padding:2px 9px}
+.badge.cat{background:linear-gradient(135deg,#ff7aa2,#ffb36b);color:#fff}
+.badge.tag{background:rgba(77,182,255,.16);color:#2b7fb8}
+.readmore{margin-top:auto;align-self:flex-start;background:linear-gradient(to right,#FF5E3A,#FF2A68);color:#fff!important;padding:6px 18px;border-radius:999px;font-size:.9rem;font-weight:700}
+article.post{max-width:820px;margin:2em auto;padding:0 18px;font-family:Georgia,'Noto Serif SC',serif;line-height:1.9}
+footer{margin-top:3em;color:#8a94b5;font-size:.88em;text-align:center;padding:22px}
+@media(prefers-color-scheme:dark){body{background:#141826;color:#dde4ff}.card{background:#1e2438}.summary{color:#aeb9dd}pre{background:#222}}
+</style></head><body><article class='post'><p><a href='../index.html'>← 全部文章</a></p><h1>PLL 学习笔记（五）：LC VCO 相位噪声与 ISF</h1><p class='meta'>2026-12-13 · <a href='https://karing-node.duckdns.org:8443/?p=18'>原文</a></p><p>VCO 是 PLL 里唯一不能靠环路带宽无限压制的噪声源，带外相噪基本由它决定。LC VCO 的设计主线可以压缩成一句话：槽路储能、负电导补损耗、波形整形决定噪声在什么时刻被注入、共模谐振决定二次谐波往哪里走。</p>
 <h2>从 Leeson 到 ISF</h2>
 <p>Leeson 模型给出三段谱：1/f³（闪烁上变频）、1/f²（白噪声）、底噪，拐点与槽路 Q、摆幅、噪声系数相关，适合预算估算。Hajimiri 的 ISF（脉冲灵敏度函数）回答更细的问题：同一份电荷打在波形峰值几乎不改变相位，打在过零点影响最大——噪声注入的时刻和器件导通时段共同决定有效 ISF。幅度扰动会被环路恢复，相位偏移却保留下来，这就是相位噪声的物理图像。工程上用 PSS/PXF 提取器件端口 ISF，再算闪烁噪声贡献。</p>
 <h2>电流限制、电压限制与波形整形</h2>
@@ -18,4 +46,4 @@ a{color:#0b5cad}img{max-width:100%;height:auto}pre{background:#f4f4f4;padding:1e
 <li>积分抖动比较时注明积分范围与是否含杂散。</li>
 </ul>
 <p>来源与延伸阅读：本文为个人学习整理，知识框架参考 <a href="https://rf-fieldwork.com/" rel="noopener" target="_blank">RF-FIELDWORK</a> 与 <a href="https://pll-vco-hub.pages.dev/" rel="noopener" target="_blank">PLL-VCO-hub</a> 的公开知识卡片，公式与结论请回原站及原始文献核对。</p>
-<footer>静态镜像 · 原站 <a href='https://karing-node.duckdns.org:8443/'>IC 与 AI 笔记</a></footer></body></html>
+</article><footer>静态镜像 · 原站 <a href='https://karing-node.duckdns.org:8443/'>IC 与 AI 笔记</a> · <a href='https://github.com/ai4icer'>GitHub</a></footer></body></html>

@@ -1,7 +1,35 @@
-<!DOCTYPE html><html lang='zh-CN'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>1,196 篇硅基 PLL 的二十年：一个可复现的调研数据库与 20 页综述 — IC 与 AI 笔记（镜像）</title><style>body{font-family:Georgia,'Noto Serif SC',serif;max-width:760px;margin:2em auto;padding:0 1em;line-height:1.8;color:#222;background:#fff}
-a{color:#0b5cad}img{max-width:100%;height:auto}pre{background:#f4f4f4;padding:1em;overflow:auto}
-.meta{color:#777;font-size:.9em}h1{line-height:1.4}footer{margin-top:3em;color:#999;font-size:.85em}
-@media(prefers-color-scheme:dark){body{background:#16181d;color:#ddd}pre{background:#222}}</style></head><body><p><a href='../index.html'>← 全部文章</a></p><h1>1,196 篇硅基 PLL 的二十年：一个可复现的调研数据库与 20 页综述</h1><p class='meta'>2026-12-15 · <a href='https://karing-node.duckdns.org:8443/?p=30'>原文</a></p><p>过去二十年，硅基锁相环（PLL）从电荷泵环路走到了飞秒级合成：2025 年 ISSCC 的电荷泵 PLL 已经做到 15.8 fs 积分抖动。但单个纪录说明不了领域——中位数、扩散速度、报告纪律，才是设计者真正需要的坐标系。于是我把 2003–2026 年 13 个 venue（ISSCC、JSSC、VLSI、RFIC、CICC、ESSCIRC、A-SSCC、TCAS-I/II、TMTT、ISCAS、TVLSI、DAC）的 <strong>1,196 篇硅基 PLL</strong> 整理成一个活数据库，并写成 20 页综述。</p>
+<!DOCTYPE html><html lang='zh-CN'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>1,196 篇硅基 PLL 的二十年：一个可复现的调研数据库与 20 页综述 — IC 与 AI 笔记（镜像）</title><style>
+*{box-sizing:border-box}body{font-family:-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;margin:0;background:#f4f6fb;color:#26304d;line-height:1.7}
+a{color:#d6336c;text-decoration:none}img{max-width:100%;height:auto}pre{background:#f4f4f4;padding:1em;overflow:auto;border-radius:10px}
+.wrap{max-width:1140px;margin:0 auto;padding:0 18px 40px}
+header.site{background:linear-gradient(135deg,#2b3a67,#7a4a8c 60%,#d6336c);color:#fff;padding:56px 18px 44px;text-align:center}
+header.site h1{margin:0;font-size:2rem}header.site p{opacity:.9;margin:.5em 0 0}
+.meta{color:#7a86a8;font-size:.88em}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 6px}
+.chip{border:1px solid rgba(214,51,108,.45);background:rgba(214,51,108,.08);border-radius:999px;padding:5px 14px;font-size:13px;font-weight:700;cursor:pointer;color:inherit}
+.chip.on,.chip:hover{background:linear-gradient(135deg,#ff7aa2,#ffb36b);color:#fff}
+.rec{margin:20px 0}.rec .card{display:flex;flex-direction:column}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:22px}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.grid{grid-template-columns:1fr}}
+.card{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 8px 28px rgba(30,40,90,.13);transition:transform .3s,box-shadow .3s;display:flex;flex-direction:column}
+.card:hover{transform:translateY(-6px);box-shadow:0 18px 42px rgba(214,51,108,.22)}
+.cover{min-height:150px;display:flex;align-items:flex-end;padding:16px;position:relative}
+.rec .cover{min-height:220px}
+.cover .ico{position:absolute;top:14px;right:18px;font-size:2.2rem;opacity:.9}
+.cover h2,.cover h3{color:#fff;margin:0;font-size:1.12rem;line-height:1.45;text-shadow:0 2px 10px rgba(0,0,0,.35)}
+.rec .cover h2{font-size:1.55rem}
+.body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.summary{color:#4a5578;font-size:.94rem;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;margin:0}
+.badges{display:flex;flex-wrap:wrap;gap:6px}
+.badge{font-size:11.5px;font-weight:700;border-radius:999px;padding:2px 9px}
+.badge.cat{background:linear-gradient(135deg,#ff7aa2,#ffb36b);color:#fff}
+.badge.tag{background:rgba(77,182,255,.16);color:#2b7fb8}
+.readmore{margin-top:auto;align-self:flex-start;background:linear-gradient(to right,#FF5E3A,#FF2A68);color:#fff!important;padding:6px 18px;border-radius:999px;font-size:.9rem;font-weight:700}
+article.post{max-width:820px;margin:2em auto;padding:0 18px;font-family:Georgia,'Noto Serif SC',serif;line-height:1.9}
+footer{margin-top:3em;color:#8a94b5;font-size:.88em;text-align:center;padding:22px}
+@media(prefers-color-scheme:dark){body{background:#141826;color:#dde4ff}.card{background:#1e2438}.summary{color:#aeb9dd}pre{background:#222}}
+</style></head><body><article class='post'><p><a href='../index.html'>← 全部文章</a></p><h1>1,196 篇硅基 PLL 的二十年：一个可复现的调研数据库与 20 页综述</h1><p class='meta'>2026-12-15 · <a href='https://karing-node.duckdns.org:8443/?p=30'>原文</a></p><p>过去二十年，硅基锁相环（PLL）从电荷泵环路走到了飞秒级合成：2025 年 ISSCC 的电荷泵 PLL 已经做到 15.8 fs 积分抖动。但单个纪录说明不了领域——中位数、扩散速度、报告纪律，才是设计者真正需要的坐标系。于是我把 2003–2026 年 13 个 venue（ISSCC、JSSC、VLSI、RFIC、CICC、ESSCIRC、A-SSCC、TCAS-I/II、TMTT、ISCAS、TVLSI、DAC）的 <strong>1,196 篇硅基 PLL</strong> 整理成一个活数据库，并写成 20 页综述。</p>
 <p>项目主页（GitHub Pages 加速镜像）：<a href="https://ai4icer.github.io/phase-locked-loop-survey/">ai4icer.github.io/phase-locked-loop-survey</a>；数据库与代码：<a href="https://github.com/ai4icer/phase-locked-loop-survey">github.com/ai4icer/phase-locked-loop-survey</a>；综述 PDF：<a href="https://cdn.jsdelivr.net/gh/ai4icer/phase-locked-loop-survey@main/paper/pll-survey.pdf">pll-survey.pdf</a>（预印本，未经同行评审）。</p>
 <h2>三个主要发现</h2>
 <p><strong>前沿饱和，扩散继续。</strong>抖动-功耗 FoM 的前沿自 2014 年起停在 −258~−263 dB；真正的进步是中位数从 2010 年的 −227 dB 走到 2025–2026 年的 −250 dB，约 23 dB。纪录没动，好设计变多了。</p>
@@ -19,4 +47,4 @@ a{color:#0b5cad}img{max-width:100%;height:auto}pre{background:#f4f4f4;padding:1e
 <pre>python3 scripts/compare_my_design.py --power 5 --jitter 80 --spur -72 --name "My PLL"</pre>
 <p>数据库每周一自动增补新文献并推送 GitHub。代码 MIT、数据 CC-BY 4.0（ETH 子集 MIT）。缺论文或指标有误，欢迎在 GitHub 开 issue——每个数据点都要求出处。</p>
 <p><em>English abstract: A living survey of 1,196 silicon PLL designs (2003–2026) across 13 venues, with uniformly recomputed jitter–power FoM, a reporting audit (integration band stated for only 5%), and a 20-page review, “From Charge-Pump Loops to Femtosecond Synthesis.” Database, figures and paper: <a href="https://github.com/ai4icer/phase-locked-loop-survey">github.com/ai4icer/phase-locked-loop-survey</a>.</em></p>
-<footer>静态镜像 · 原站 <a href='https://karing-node.duckdns.org:8443/'>IC 与 AI 笔记</a></footer></body></html>
+</article><footer>静态镜像 · 原站 <a href='https://karing-node.duckdns.org:8443/'>IC 与 AI 笔记</a> · <a href='https://github.com/ai4icer'>GitHub</a></footer></body></html>

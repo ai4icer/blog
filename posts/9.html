@@ -1,7 +1,35 @@
-<!DOCTYPE html><html lang='zh-CN'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>博客装修手记：把小屋打扮成喜欢的样子 — IC 与 AI 笔记（镜像）</title><style>body{font-family:Georgia,'Noto Serif SC',serif;max-width:760px;margin:2em auto;padding:0 1em;line-height:1.8;color:#222;background:#fff}
-a{color:#0b5cad}img{max-width:100%;height:auto}pre{background:#f4f4f4;padding:1em;overflow:auto}
-.meta{color:#777;font-size:.9em}h1{line-height:1.4}footer{margin-top:3em;color:#999;font-size:.85em}
-@media(prefers-color-scheme:dark){body{background:#16181d;color:#ddd}pre{background:#222}}</style></head><body><p><a href='../index.html'>← 全部文章</a></p><h1>博客装修手记：把小屋打扮成喜欢的样子</h1><p class='meta'>2026-12-13 · <a href='https://karing-node.duckdns.org:8443/?p=9'>原文</a></p><h2>把小屋打扮成喜欢的样子</h2>
+<!DOCTYPE html><html lang='zh-CN'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>博客装修手记：把小屋打扮成喜欢的样子 — IC 与 AI 笔记（镜像）</title><style>
+*{box-sizing:border-box}body{font-family:-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;margin:0;background:#f4f6fb;color:#26304d;line-height:1.7}
+a{color:#d6336c;text-decoration:none}img{max-width:100%;height:auto}pre{background:#f4f4f4;padding:1em;overflow:auto;border-radius:10px}
+.wrap{max-width:1140px;margin:0 auto;padding:0 18px 40px}
+header.site{background:linear-gradient(135deg,#2b3a67,#7a4a8c 60%,#d6336c);color:#fff;padding:56px 18px 44px;text-align:center}
+header.site h1{margin:0;font-size:2rem}header.site p{opacity:.9;margin:.5em 0 0}
+.meta{color:#7a86a8;font-size:.88em}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 6px}
+.chip{border:1px solid rgba(214,51,108,.45);background:rgba(214,51,108,.08);border-radius:999px;padding:5px 14px;font-size:13px;font-weight:700;cursor:pointer;color:inherit}
+.chip.on,.chip:hover{background:linear-gradient(135deg,#ff7aa2,#ffb36b);color:#fff}
+.rec{margin:20px 0}.rec .card{display:flex;flex-direction:column}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:22px}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.grid{grid-template-columns:1fr}}
+.card{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 8px 28px rgba(30,40,90,.13);transition:transform .3s,box-shadow .3s;display:flex;flex-direction:column}
+.card:hover{transform:translateY(-6px);box-shadow:0 18px 42px rgba(214,51,108,.22)}
+.cover{min-height:150px;display:flex;align-items:flex-end;padding:16px;position:relative}
+.rec .cover{min-height:220px}
+.cover .ico{position:absolute;top:14px;right:18px;font-size:2.2rem;opacity:.9}
+.cover h2,.cover h3{color:#fff;margin:0;font-size:1.12rem;line-height:1.45;text-shadow:0 2px 10px rgba(0,0,0,.35)}
+.rec .cover h2{font-size:1.55rem}
+.body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.summary{color:#4a5578;font-size:.94rem;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;margin:0}
+.badges{display:flex;flex-wrap:wrap;gap:6px}
+.badge{font-size:11.5px;font-weight:700;border-radius:999px;padding:2px 9px}
+.badge.cat{background:linear-gradient(135deg,#ff7aa2,#ffb36b);color:#fff}
+.badge.tag{background:rgba(77,182,255,.16);color:#2b7fb8}
+.readmore{margin-top:auto;align-self:flex-start;background:linear-gradient(to right,#FF5E3A,#FF2A68);color:#fff!important;padding:6px 18px;border-radius:999px;font-size:.9rem;font-weight:700}
+article.post{max-width:820px;margin:2em auto;padding:0 18px;font-family:Georgia,'Noto Serif SC',serif;line-height:1.9}
+footer{margin-top:3em;color:#8a94b5;font-size:.88em;text-align:center;padding:22px}
+@media(prefers-color-scheme:dark){body{background:#141826;color:#dde4ff}.card{background:#1e2438}.summary{color:#aeb9dd}pre{background:#222}}
+</style></head><body><article class='post'><p><a href='../index.html'>← 全部文章</a></p><h1>博客装修手记：把小屋打扮成喜欢的样子</h1><p class='meta'>2026-12-13 · <a href='https://karing-node.duckdns.org:8443/?p=9'>原文</a></p><h2>把小屋打扮成喜欢的样子</h2>
 <p>这个博客是一间慢慢装修的小屋：彗星之夜的背景在几个场景之间缓缓切换，樱花瓣和星光在页面上漂浮，左下角的看板娘小星会呼吸、会跟着鼠标倾斜，点她还会聊天。</p>
 <h2>音乐、图画与动效</h2>
 <p>右下角的小电台每次访问都从随机一首开始，程序生成的 lofi 和授权曲目轮着放。图库收着喜欢的立绘、风景和美食，卡片悬停时 3D 倾斜，背景随滚动视差——都在浏览器里渲染，尊重减少动效的设置。</p>
@@ -9,4 +37,4 @@ a{color:#0b5cad}img{max-width:100%;height:auto}pre{background:#f4f4f4;padding:1e
 <p>全页跟随中文、英文、日文切换，文章标题和正文一起变。文章按分类和标签整理，PLL 学习笔记、建模手记和随笔各归其位，标签云一点就能过滤。</p>
 <h2>接下来</h2>
 <p>继续写带图的学习笔记，慢慢扩充图库，每周给小屋添一点小装饰。永远装修不完，正是乐趣所在。</p>
-<footer>静态镜像 · 原站 <a href='https://karing-node.duckdns.org:8443/'>IC 与 AI 笔记</a></footer></body></html>
+</article><footer>静态镜像 · 原站 <a href='https://karing-node.duckdns.org:8443/'>IC 与 AI 笔记</a> · <a href='https://github.com/ai4icer'>GitHub</a></footer></body></html>

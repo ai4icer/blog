@@ -1,7 +1,35 @@
-<!DOCTYPE html><html lang='zh-CN'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>RF-FIELDWORK 导读：为 Agent 时代而建的 RFIC 实验室与 PLL-VCO 知识库 — IC 与 AI 笔记（镜像）</title><style>body{font-family:Georgia,'Noto Serif SC',serif;max-width:760px;margin:2em auto;padding:0 1em;line-height:1.8;color:#222;background:#fff}
-a{color:#0b5cad}img{max-width:100%;height:auto}pre{background:#f4f4f4;padding:1em;overflow:auto}
-.meta{color:#777;font-size:.9em}h1{line-height:1.4}footer{margin-top:3em;color:#999;font-size:.85em}
-@media(prefers-color-scheme:dark){body{background:#16181d;color:#ddd}pre{background:#222}}</style></head><body><p><a href='../index.html'>← 全部文章</a></p><h1>RF-FIELDWORK 导读：为 Agent 时代而建的 RFIC 实验室与 PLL-VCO 知识库</h1><p class='meta'>2026-12-13 · <a href='https://karing-node.duckdns.org:8443/?p=13'>原文</a></p><p>最近在做全数字 ADPLL 行为级建模，Day 3 刚把 DCO 的 Leeson 谱和 KDCO 非线性摸完，正卡在「环路滤波器怎么按载波归一化、分数杂散怎么压」这些问题上。这时发现了一个宝藏站点：<a href="https://rf-fieldwork.com/" rel="noopener" target="_blank">RF-FIELDWORK 工程实验室</a>。它不是下载站，而是一套「为 Agent 时代构建 RFIC 基础设施」的开源工具链，外加一个公开的 PLL/VCO 知识库 <a href="https://pll-vco-hub.pages.dev/" rel="noopener" target="_blank">PLL-VCO-hub</a>。本文是我的导读整理，知识提炼用自己的话，细节请回原站看。</p>
+<!DOCTYPE html><html lang='zh-CN'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>RF-FIELDWORK 导读：为 Agent 时代而建的 RFIC 实验室与 PLL-VCO 知识库 — IC 与 AI 笔记（镜像）</title><style>
+*{box-sizing:border-box}body{font-family:-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;margin:0;background:#f4f6fb;color:#26304d;line-height:1.7}
+a{color:#d6336c;text-decoration:none}img{max-width:100%;height:auto}pre{background:#f4f4f4;padding:1em;overflow:auto;border-radius:10px}
+.wrap{max-width:1140px;margin:0 auto;padding:0 18px 40px}
+header.site{background:linear-gradient(135deg,#2b3a67,#7a4a8c 60%,#d6336c);color:#fff;padding:56px 18px 44px;text-align:center}
+header.site h1{margin:0;font-size:2rem}header.site p{opacity:.9;margin:.5em 0 0}
+.meta{color:#7a86a8;font-size:.88em}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 6px}
+.chip{border:1px solid rgba(214,51,108,.45);background:rgba(214,51,108,.08);border-radius:999px;padding:5px 14px;font-size:13px;font-weight:700;cursor:pointer;color:inherit}
+.chip.on,.chip:hover{background:linear-gradient(135deg,#ff7aa2,#ffb36b);color:#fff}
+.rec{margin:20px 0}.rec .card{display:flex;flex-direction:column}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:22px}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.grid{grid-template-columns:1fr}}
+.card{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 8px 28px rgba(30,40,90,.13);transition:transform .3s,box-shadow .3s;display:flex;flex-direction:column}
+.card:hover{transform:translateY(-6px);box-shadow:0 18px 42px rgba(214,51,108,.22)}
+.cover{min-height:150px;display:flex;align-items:flex-end;padding:16px;position:relative}
+.rec .cover{min-height:220px}
+.cover .ico{position:absolute;top:14px;right:18px;font-size:2.2rem;opacity:.9}
+.cover h2,.cover h3{color:#fff;margin:0;font-size:1.12rem;line-height:1.45;text-shadow:0 2px 10px rgba(0,0,0,.35)}
+.rec .cover h2{font-size:1.55rem}
+.body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.summary{color:#4a5578;font-size:.94rem;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;margin:0}
+.badges{display:flex;flex-wrap:wrap;gap:6px}
+.badge{font-size:11.5px;font-weight:700;border-radius:999px;padding:2px 9px}
+.badge.cat{background:linear-gradient(135deg,#ff7aa2,#ffb36b);color:#fff}
+.badge.tag{background:rgba(77,182,255,.16);color:#2b7fb8}
+.readmore{margin-top:auto;align-self:flex-start;background:linear-gradient(to right,#FF5E3A,#FF2A68);color:#fff!important;padding:6px 18px;border-radius:999px;font-size:.9rem;font-weight:700}
+article.post{max-width:820px;margin:2em auto;padding:0 18px;font-family:Georgia,'Noto Serif SC',serif;line-height:1.9}
+footer{margin-top:3em;color:#8a94b5;font-size:.88em;text-align:center;padding:22px}
+@media(prefers-color-scheme:dark){body{background:#141826;color:#dde4ff}.card{background:#1e2438}.summary{color:#aeb9dd}pre{background:#222}}
+</style></head><body><article class='post'><p><a href='../index.html'>← 全部文章</a></p><h1>RF-FIELDWORK 导读：为 Agent 时代而建的 RFIC 实验室与 PLL-VCO 知识库</h1><p class='meta'>2026-12-13 · <a href='https://karing-node.duckdns.org:8443/?p=13'>原文</a></p><p>最近在做全数字 ADPLL 行为级建模，Day 3 刚把 DCO 的 Leeson 谱和 KDCO 非线性摸完，正卡在「环路滤波器怎么按载波归一化、分数杂散怎么压」这些问题上。这时发现了一个宝藏站点：<a href="https://rf-fieldwork.com/" rel="noopener" target="_blank">RF-FIELDWORK 工程实验室</a>。它不是下载站，而是一套「为 Agent 时代构建 RFIC 基础设施」的开源工具链，外加一个公开的 PLL/VCO 知识库 <a href="https://pll-vco-hub.pages.dev/" rel="noopener" target="_blank">PLL-VCO-hub</a>。本文是我的导读整理，知识提炼用自己的话，细节请回原站看。</p>
 <h2>站点地图：工具、工作流、知识库</h2>
 <p><a href="https://rf-fieldwork.com/" rel="noopener" target="_blank">RF-FIELDWORK</a> 的工具跑在 Virtuoso、Maestro、EMX、Spectre 之上，设计哲学很对我的胃口：界面给工程师用，命令行留给 agent 调用，诊断信息机器可读、错误带编号。工具分三块：</p>
 <ul>
@@ -30,4 +58,4 @@ a{color:#0b5cad}img{max-width:100%;height:auto}pre{background:#f4f4f4;padding:1e
 </ul>
 <p>工具链本身依赖商业 EDA 环境，我本地只有开源工具链，暂时跑不起来；但源码开源可读，方法论（GUI/CLI 双入口、机器可读诊断、知识库先检索原文再下结论）可以直接借鉴。知识站免费公开、无登录墙，已经加入我的书签，Day 4–6 开工前先查对应卡片。</p>
 <p>来源：<a href="https://rf-fieldwork.com/" rel="noopener" target="_blank">RF-FIELDWORK 工程实验室</a> 与 <a href="https://pll-vco-hub.pages.dev/" rel="noopener" target="_blank">PLL-VCO-hub</a>。本文为个人学习导读，版权归原站作者，深入阅读请访问原站。</p>
-<footer>静态镜像 · 原站 <a href='https://karing-node.duckdns.org:8443/'>IC 与 AI 笔记</a></footer></body></html>
+</article><footer>静态镜像 · 原站 <a href='https://karing-node.duckdns.org:8443/'>IC 与 AI 笔记</a> · <a href='https://github.com/ai4icer'>GitHub</a></footer></body></html>
