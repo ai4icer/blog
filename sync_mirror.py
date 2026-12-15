@@ -39,7 +39,12 @@ CSS = """
 *{box-sizing:border-box}body{font-family:-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;margin:0;background:#f4f6fb;color:#26304d;line-height:1.7}
 a{color:#d6336c;text-decoration:none}img{max-width:100%;height:auto}pre{background:#f4f4f4;padding:1em;overflow:auto;border-radius:10px}
 .wrap{max-width:1140px;margin:0 auto;padding:0 18px 40px}
-header.site{background:linear-gradient(135deg,#2b3a67,#7a4a8c 60%,#d6336c);color:#fff;padding:56px 18px 44px;text-align:center}
+header.site{background:linear-gradient(135deg,#2b3a67,#7a4a8c 60%,#d6336c);color:#fff;padding:110px 18px 64px;text-align:center}
+.topbar{position:fixed;top:0;left:0;right:0;z-index:10;display:flex;justify-content:space-between;align-items:center;gap:14px;padding:12px 22px;background:linear-gradient(180deg,rgba(10,14,40,.55),transparent);backdrop-filter:blur(8px)}
+.topbar .logo{color:#fff;font-weight:800;font-size:1.15rem;white-space:nowrap}
+.topbar nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.topbar nav a{color:#fff;font-size:14px;font-weight:700;padding:7px 12px;border-radius:999px;white-space:nowrap}
+.topbar nav a:hover{background:linear-gradient(135deg,#ff7aa2,#ffb36b)}
 header.site h1{margin:0;font-size:2rem}header.site p{opacity:.9;margin:.5em 0 0}
 .meta{color:#7a86a8;font-size:.88em}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 6px}
@@ -112,14 +117,19 @@ chips = "<button class='chip on' data-cat='all'>全部</button>" + "".join(
 rec = f"<section class='rec'><h2>👍 推荐文章</h2>{card(posts[0], rec=True)}</section>" if posts else ""
 grid = "".join(card(p) for p in posts[1:])
 index = page("IC 与 AI 笔记",
+    "<div class='topbar'><a class='logo' href='index.html'>✿ IC 与 AI 笔记</a><nav>"
+    "<a href='index.html'>首页</a><a href='#tags'>标签</a><a href='#cats'>分类</a><a href='#all'>归档</a>"
+    "<a href='posts/7.html'>关于</a><a href='https://karing-node.duckdns.org:8443/?p=7#comments'>留言板</a>"
+    "<a href='https://github.com/ai4icer'>友情链接</a><a href='#' id='search-link'>🔍 搜索</a></nav></div>"
     "<header class='site'><h1>IC 与 AI 笔记</h1>"
     "<p>IC 设计、PLL/ADPLL 与 AI 工具的笔记 · 静态镜像站，文章同步自原站</p></header>"
-    f"<div class='wrap'>{rec}<div class='chips'>{chips}</div>"
-    f"<h2>📚 全部文章（{len(posts)} 篇）</h2><div class='grid'>{grid}</div>"
+    f"<div class='wrap'>{rec}<div class='chips' id='cats'>{chips}</div>"
+    f"<h2 id='all'>📚 全部文章（{len(posts)} 篇）</h2><div class='grid'>{grid}</div>"
     "<p style='margin-top:28px'>项目：<a href='https://ai4icer.github.io/phase-locked-loop-survey/'>PLL Survey</a> · "
     "<a href='https://github.com/ai4icer/analog-agent-skills'>analog-agent-skills</a> · "
     "<a href='https://github.com/ai4icer'>GitHub</a></p></div>"
-    "<script>document.querySelectorAll('.chip').forEach(ch=>ch.onclick=()=>{"
+    "<div id='tags'></div><script>document.getElementById('search-link').onclick=function(e){e.preventDefault();var q=prompt('搜索文章');if(q)location.href='https://karing-node.duckdns.org:8443/?s='+encodeURIComponent(q)};"
+    "document.querySelectorAll('.chip').forEach(ch=>ch.onclick=()=>{"
     "document.querySelectorAll('.chip').forEach(x=>x.classList.remove('on'));ch.classList.add('on');"
     "document.querySelectorAll('.grid .card').forEach(c=>c.style.display="
     "(ch.dataset.cat==='all'||c.dataset.cat===ch.dataset.cat)?'':'none')});</script>")
