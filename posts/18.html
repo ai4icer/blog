@@ -1,0 +1,21 @@
+<!DOCTYPE html><html lang='zh-CN'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>PLL 学习笔记（五）：LC VCO 相位噪声与 ISF — Hill 的 IC 与 AI 笔记（镜像）</title><style>body{font-family:Georgia,'Noto Serif SC',serif;max-width:760px;margin:2em auto;padding:0 1em;line-height:1.8;color:#222;background:#fff}
+a{color:#0b5cad}img{max-width:100%;height:auto}pre{background:#f4f4f4;padding:1em;overflow:auto}
+.meta{color:#777;font-size:.9em}h1{line-height:1.4}footer{margin-top:3em;color:#999;font-size:.85em}
+@media(prefers-color-scheme:dark){body{background:#16181d;color:#ddd}pre{background:#222}}</style></head><body><p><a href='../index.html'>← 全部文章</a></p><h1>PLL 学习笔记（五）：LC VCO 相位噪声与 ISF</h1><p class='meta'>2026-12-13 · <a href='https://karing-node.duckdns.org:8443/?p=18'>原文</a></p><p>VCO 是 PLL 里唯一不能靠环路带宽无限压制的噪声源，带外相噪基本由它决定。LC VCO 的设计主线可以压缩成一句话：槽路储能、负电导补损耗、波形整形决定噪声在什么时刻被注入、共模谐振决定二次谐波往哪里走。</p>
+<h2>从 Leeson 到 ISF</h2>
+<p>Leeson 模型给出三段谱：1/f³（闪烁上变频）、1/f²（白噪声）、底噪，拐点与槽路 Q、摆幅、噪声系数相关，适合预算估算。Hajimiri 的 ISF（脉冲灵敏度函数）回答更细的问题：同一份电荷打在波形峰值几乎不改变相位，打在过零点影响最大——噪声注入的时刻和器件导通时段共同决定有效 ISF。幅度扰动会被环路恢复，相位偏移却保留下来，这就是相位噪声的物理图像。工程上用 PSS/PXF 提取器件端口 ISF，再算闪烁噪声贡献。</p>
+<h2>电流限制、电压限制与波形整形</h2>
+<p>小电流时摆幅随电流涨（电流限制），大电流时摆幅被电源钳住（电压限制），相噪最优点通常在两者交界附近。Class-B/C/F 的区别在导通角与谐波终端：让器件只在 ISF 小的时段导通、二次谐波对准共模谐振，闪烁上变频与有效噪声一起降。尾部滤波隔开二次噪声，隐式共模谐振藏在尾电容、变压器与布线寄生里，设计时要主动找、主动调，而不是事后发现。</p>
+<h2>调谐：粗调、细调与 K_VCO</h2>
+<p>用电容调频时高频端更敏感（f∝1/√C），K_VCO 随频率变化，PLL 侧要靠归一化吸收。细调电容放进退化支路可以把步进缩小一个量级，适合 DCO 细调；后台共模调谐寻找二次峰并随主码跟踪。起振、摆幅、功耗要一起定：负电导裕量不够起不了振，裕量过大则功耗与噪声一起涨。无源 Q 与加载 Q 分别量槽路本身与带负载后的损耗，FoM/FoMT 比较前先对齐载波、频偏、调谐范围定义。</p>
+<h2>多核与串联谐振</h2>
+<p>多核耦合可以降相噪，但模态与起振检查变复杂：耦合相位错了会锁到错误模态。串联谐振提供低阻槽路，是另一条拓扑路线。双核抵消共模噪声、三绕组变压器同时做宽共模与二次提取，都是把 2f₀ 处阻抗的实部虚部当设计变量。验证共模整形是否真改善近端相噪，要看 1/f³ 拐点与偏置敏感度，而不只是某一点的相噪数字。</p>
+<h2>与 DCO 建模的衔接</h2>
+<ul>
+<li>Leeson 三段谱参数（拐点、底噪）应由拓扑与 Q 估算，不应拍脑袋。</li>
+<li>K_DCO 非线性来自电容调谐律，归一化表按载波生成。</li>
+<li>闪烁上变频与共模谐振调谐决定近端谱形，环路带宽救不了带外。</li>
+<li>积分抖动比较时注明积分范围与是否含杂散。</li>
+</ul>
+<p>来源与延伸阅读：本文为个人学习整理，知识框架参考 <a href="https://rf-fieldwork.com/" rel="noopener" target="_blank">RF-FIELDWORK</a> 与 <a href="https://pll-vco-hub.pages.dev/" rel="noopener" target="_blank">PLL-VCO-hub</a> 的公开知识卡片，公式与结论请回原站及原始文献核对。</p>
+<footer>静态镜像 · 原站 <a href='https://karing-node.duckdns.org:8443/'>Hill 的 IC 与 AI 笔记</a></footer></body></html>

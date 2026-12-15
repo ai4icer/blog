@@ -1,0 +1,18 @@
+<!DOCTYPE html><html lang='zh-CN'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>PLL 学习笔记（六）：相位噪声预算实战——四项贡献与带宽选择 — Hill 的 IC 与 AI 笔记（镜像）</title><style>body{font-family:Georgia,'Noto Serif SC',serif;max-width:760px;margin:2em auto;padding:0 1em;line-height:1.8;color:#222;background:#fff}
+a{color:#0b5cad}img{max-width:100%;height:auto}pre{background:#f4f4f4;padding:1em;overflow:auto}
+.meta{color:#777;font-size:.9em}h1{line-height:1.4}footer{margin-top:3em;color:#999;font-size:.85em}
+@media(prefers-color-scheme:dark){body{background:#16181d;color:#ddd}pre{background:#222}}</style></head><body><p><a href='../index.html'>← 全部文章</a></p><h1>PLL 学习笔记（六）：相位噪声预算实战——四项贡献与带宽选择</h1><p class='meta'>2026-12-13 · <a href='https://karing-node.duckdns.org:8443/?p=19'>原文</a></p><p>相位噪声预算不是把几个 dBc/Hz 数字相加，而是先给每个噪声源配一条传递函数，再积分。结合归档的 Razavi 毫米波合成器设计与 TI 应用笔记，我把自己的 ADPLL 基线（40MHz 参考、3.6GHz 输出、1ps TDC）拆成四项，看带宽到底该选多大。</p>
+<h2>四项贡献：谁在带内、谁在带外</h2>
+<p>参考噪声经 N 倍频抬升 20logN，走低通传递；TDC 量化噪声同样低通，地板约 −119.7dBc/Hz；DCO 噪声走高通，带内被环路压制、带外原样露出；DCO 频率量化（10kHz 步长）介于两者之间。BW=1MHz 时积分抖动（10k–20MHz）总 127fs，参考 74fs、DCO 71fs、TDC 68fs、量化 29fs——四项同量级，说明带宽已接近平衡点，单改一项收益有限。</p>
+<figure><img decoding="async" alt="ADPLL相位噪声四项贡献分解" src="/wp-content/uploads/pll-notes/adpll_pn_contributions.png" style="max-width:100%;border-radius:14px"><figcaption>图1 四项贡献分解（解析模型，BW=1MHz；参考地板为假设值）</figcaption></figure>
+<h2>带宽选择的账本</h2>
+<p>Day 3 的 DCO 校准谱（−124dBc/Hz@1MHz）给出砖墙近似最优带宽约 771kHz、总抖动约 78fs（未含参考与真实传递函数）。Razavi 的预算方法提醒：先定积分范围与目标抖动，再反推 VCO 谱与带宽；TI AN-1879 则给出分数 N 杂散与相噪的工程公式。带宽不是越大越好：超过交点，TDC 与参考噪声灌进来比压掉的 DCO 还多。</p>
+<figure><img decoding="async" alt="DCO相位噪声与带宽扫描" src="/wp-content/uploads/pll-notes/day3_fig1_pn_bw.png" style="max-width:100%;border-radius:14px"><figcaption>图2 DCO 相噪谱与带宽扫描（Day 3 建模）</figcaption></figure>
+<h2>易错点</h2>
+<ul>
+<li>积分抖动不写积分范围等于没写；</li>
+<li>参考地板假设差 3dB，结论就翻盘，假设必须写在图旁；</li>
+<li>砖墙近似忽略峰化，真实二型环路在带宽附近有隆起。</li>
+</ul>
+<p>文献：Razavi《Design of a Millimeter-Wave Frequency Synthesizer》(IEEE SSCM 2023，<a href="http://www.seas.ucla.edu/brweb/papers/Journals/BR_SSCM_2_2023.pdf" rel="noopener" target="_blank">UCLA 公开版</a>)；TI AN-1879《Fractional N Frequency Synthesis》(<a href="https://www.ti.com/lit/pdf/snaa062" rel="noopener" target="_blank">TI</a>)；Hajimiri &amp; Lee 相噪教程。本文为个人建模笔记，数字为行为级模型结果，非电路仿真。</p>
+<footer>静态镜像 · 原站 <a href='https://karing-node.duckdns.org:8443/'>Hill 的 IC 与 AI 笔记</a></footer></body></html>

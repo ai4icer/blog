@@ -1,0 +1,18 @@
+<!DOCTYPE html><html lang='zh-CN'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>PLL 学习笔记（八）：环路带宽两笔账——从课件公式到我的频域谱 — Hill 的 IC 与 AI 笔记（镜像）</title><style>body{font-family:Georgia,'Noto Serif SC',serif;max-width:760px;margin:2em auto;padding:0 1em;line-height:1.8;color:#222;background:#fff}
+a{color:#0b5cad}img{max-width:100%;height:auto}pre{background:#f4f4f4;padding:1em;overflow:auto}
+.meta{color:#777;font-size:.9em}h1{line-height:1.4}footer{margin-top:3em;color:#999;font-size:.85em}
+@media(prefers-color-scheme:dark){body{background:#16181d;color:#ddd}pre{background:#222}}</style></head><body><p><a href='../index.html'>← 全部文章</a></p><h1>PLL 学习笔记（八）：环路带宽两笔账——从课件公式到我的频域谱</h1><p class='meta'>2026-12-13 · <a href='https://karing-node.duckdns.org:8443/?p=21'>原文</a></p><p>Razavi 与 Niknejad 的课件都把环路带宽讲成一笔交易：带宽内跟随参考（及检测器）噪声，带宽外露出 VCO 噪声。Lau &amp; Perrott 的闭环直接设计法则把这笔账写成传递函数直接求解。把公式对到我加噪模型的频域谱上，账算得清清楚楚。</p>
+<h2>账本一：带内谁说了算</h2>
+<p>锁定残余谱在 1kHz 处 −123.5dBc/Hz，相对 DCO 开环 −35.2 抑制约 88dB；10k–300kHz 约 −115，比 TDC 地板 −119.7 高约 5dB——死区让 TDC 等效增益塌陷，带内没有贴到理论地板。这正是课件里检测器增益进入环路增益的后果：增益不准，带宽和带内噪声一起偏。</p>
+<figure><img decoding="async" alt="锁定残余相位噪声谱" src="/wp-content/uploads/pll-notes/adpll_pn_spectrum.png" style="max-width:100%;border-radius:14px"><figcaption>图1 锁定残余 Welch 谱 vs DCO 开环 Leeson 谱（加噪模型）</figcaption></figure>
+<h2>账本二：带外与峰化</h2>
+<p>1MHz 处 −107.4 的隆起含模型简化（白噪声注入谱形≠Leeson），不能当真实 DCO 谱读；10MHz 回落到 −125.5。课件提醒的峰化（相位裕量不足时带宽附近隆起）在真实二型环路里必须计入预算，我的砖墙近似把这笔账漏了，Day 5 噪声传递要补上。</p>
+<h2>设计顺序</h2>
+<ol>
+<li>先写三条传递函数（参考/TDC/DCO）；</li>
+<li>用闭环直接设计定 Kp/Ki 与相位裕量；</li>
+<li>KDCO 归一化保证带宽不随载波漂移（2.4–5GHz 步长差 9 倍）；</li>
+<li>最后积分校验抖动并写明范围。</li>
+</ol>
+<p>文献：Razavi UCLA EE215C 课件（<a href="http://www.seas.ucla.edu/brweb/teaching/ee215c_notes7.pdf" rel="noopener" target="_blank">UCLA</a>）；Niknejad Berkeley EE142 Module 24（<a href="https://rfic.eecs.berkeley.edu/courses/ee142/pdf/module24_pll.pdf" rel="noopener" target="_blank">Berkeley</a>）；Lau &amp; Perrott DAC 2003 闭环设计。</p>
+<footer>静态镜像 · 原站 <a href='https://karing-node.duckdns.org:8443/'>Hill 的 IC 与 AI 笔记</a></footer></body></html>

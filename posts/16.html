@@ -1,0 +1,23 @@
+<!DOCTYPE html><html lang='zh-CN'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>PLL 学习笔记（三）：ΣΔ 调制与分数杂散治理 — Hill 的 IC 与 AI 笔记（镜像）</title><style>body{font-family:Georgia,'Noto Serif SC',serif;max-width:760px;margin:2em auto;padding:0 1em;line-height:1.8;color:#222;background:#fff}
+a{color:#0b5cad}img{max-width:100%;height:auto}pre{background:#f4f4f4;padding:1em;overflow:auto}
+.meta{color:#777;font-size:.9em}h1{line-height:1.4}footer{margin-top:3em;color:#999;font-size:.85em}
+@media(prefers-color-scheme:dark){body{background:#16181d;color:#ddd}pre{background:#222}}</style></head><body><p><a href='../index.html'>← 全部文章</a></p><h1>PLL 学习笔记（三）：ΣΔ 调制与分数杂散治理</h1><p class='meta'>2026-12-13 · <a href='https://karing-node.duckdns.org:8443/?p=16'>原文</a></p><p>ΣΔ 调制器在分数分频 PLL 里有两种用法：在多模分频器一侧把量化误差整形到高频；或在 DTC 时代把误差预测出来再抵消。理解 q[k] 从哪来、为什么到相位误差时“少一阶”，是杂散治理的起点。</p>
+<h2>一阶累加器就是一阶 ΔΣ</h2>
+<p>分数累加器每拍加 α，溢出 carry 控制分频比多加 1。瞬时分频比在 N 与 N+1 之间跳，平均是 N+α；累加器残差就是量化误差 q[k]，呈锯齿形。MASH 1-1-1 用三级累加加反向差分，输出 ΔN=α−Δ³r₃，噪声整形斜率 20m dB/dec（m 为阶数）。但码误差积分成相位误差时少一阶：分频误差先变成时间误差再积分，PSD 公式里指数是 2(m−1) 而非 2m，写噪声预算时最容易错一位。</p>
+<h2>整形不等于随机化</h2>
+<p>序列周期由输入与初值决定：一阶周期 M/gcd(K,M)，MASH 看初值。周期性产生 idle tone 与分数杂散，整形只是把能量搬到高频，并没有打散。dither 与 FCW 减性抖动负责随机化：后者在 FCW 上减去伪随机序列、DTC 侧同步补偿，不增大 DTC 量程就把杂散推出带外，是近整数信道的利器。</p>
+<h2>近整数信道为什么最难</h2>
+<p>α 接近 0 或 1 时，锯齿周期极长，杂散落在 k·α·f_ref 处逼近载波、进入环路带宽，整形与滤波都帮不上忙。我的杂散图里 α&lt;0.025 时杂散进入 1MHz 带宽，正是这个机制。对策组合：DTC 抵消、FCW 抖动、提高参考频率、或避开近整数信道规划。游走杂散与 horn 杂散不在 k·α·f_ref 上，来自非线性折叠与耦合，排查时先分清类别。</p>
+<h2>非线性折叠与免疫阶</h2>
+<p>整形到高频的量化噪声会被鉴相器/DTC 的非线性折回带内，阶数越高、高频能量越大，折叠反而更严重。整形阶数、输出范围、杂散免疫阶是三个不同的数：MASH 输出范围决定多模分频器合法码与 DTC 量程，免疫阶决定杂散被压制的程度。DTC 路径常用一阶 DSM，正是因为误差要被预测抵消而非整形，量程与可预测性优先。</p>
+<h2>不用 DTC 的路线：QNC</h2>
+<p>数字量化噪声消除（QNC）在 TDC 输出端直接减掉已知的 q[k]（乘相关法估出的比例系数），省掉 DTC 的模拟非线性，但要求 TDC 量程覆盖锯齿幅度、增益校准准确。DTC 抵消与 QNC 的取舍，本质是模拟精度与数字量程的交换。</p>
+<h2>RTL 与验证要点</h2>
+<ul>
+<li>signed 位宽与流水对齐错一位，杂散立刻现形。</li>
+<li>四个观测点：累加器残差、carry 序列、DTC 码、输出频谱，逐级对账。</li>
+<li>看谱前先问：哪根信号、什么单位、什么 RBW。</li>
+<li>初值非零改变 MASH 周期，仿真与芯片要一致。</li>
+</ul>
+<p>来源与延伸阅读：本文为个人学习整理，知识框架参考 <a href="https://rf-fieldwork.com/" rel="noopener" target="_blank">RF-FIELDWORK</a> 与 <a href="https://pll-vco-hub.pages.dev/" rel="noopener" target="_blank">PLL-VCO-hub</a> 的公开知识卡片，公式与结论请回原站及原始文献核对。</p>
+<footer>静态镜像 · 原站 <a href='https://karing-node.duckdns.org:8443/'>Hill 的 IC 与 AI 笔记</a></footer></body></html>

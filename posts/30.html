@@ -1,0 +1,22 @@
+<!DOCTYPE html><html lang='zh-CN'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>1,196 篇硅基 PLL 的二十年：一个可复现的调研数据库与 20 页综述 — Hill 的 IC 与 AI 笔记（镜像）</title><style>body{font-family:Georgia,'Noto Serif SC',serif;max-width:760px;margin:2em auto;padding:0 1em;line-height:1.8;color:#222;background:#fff}
+a{color:#0b5cad}img{max-width:100%;height:auto}pre{background:#f4f4f4;padding:1em;overflow:auto}
+.meta{color:#777;font-size:.9em}h1{line-height:1.4}footer{margin-top:3em;color:#999;font-size:.85em}
+@media(prefers-color-scheme:dark){body{background:#16181d;color:#ddd}pre{background:#222}}</style></head><body><p><a href='../index.html'>← 全部文章</a></p><h1>1,196 篇硅基 PLL 的二十年：一个可复现的调研数据库与 20 页综述</h1><p class='meta'>2026-12-15 · <a href='https://karing-node.duckdns.org:8443/?p=30'>原文</a></p><p>过去二十年，硅基锁相环（PLL）从电荷泵环路走到了飞秒级合成：2025 年 ISSCC 的电荷泵 PLL 已经做到 15.8 fs 积分抖动。但单个纪录说明不了领域——中位数、扩散速度、报告纪律，才是设计者真正需要的坐标系。于是我把 2003–2026 年 13 个 venue（ISSCC、JSSC、VLSI、RFIC、CICC、ESSCIRC、A-SSCC、TCAS-I/II、TMTT、ISCAS、TVLSI、DAC）的 <strong>1,196 篇硅基 PLL</strong> 整理成一个活数据库，并写成 20 页综述。</p>
+<p>项目主页（GitHub Pages 加速镜像）：<a href="https://ai4icer.github.io/phase-locked-loop-survey/">ai4icer.github.io/phase-locked-loop-survey</a>；数据库与代码：<a href="https://github.com/ai4icer/phase-locked-loop-survey">github.com/ai4icer/phase-locked-loop-survey</a>；综述 PDF：<a href="https://cdn.jsdelivr.net/gh/ai4icer/phase-locked-loop-survey@main/paper/pll-survey.pdf">pll-survey.pdf</a>（预印本，未经同行评审）。</p>
+<h2>三个主要发现</h2>
+<p><strong>前沿饱和，扩散继续。</strong>抖动-功耗 FoM 的前沿自 2014 年起停在 −258~−263 dB；真正的进步是中位数从 2010 年的 −227 dB 走到 2025–2026 年的 −250 dB，约 23 dB。纪录没动，好设计变多了。</p>
+<p><img decoding="async" src="https://cdn.jsdelivr.net/gh/ai4icer/phase-locked-loop-survey@main/figures/fig1_power_jitter.png" alt="Power vs jitter" /></p>
+<p><strong>亚采样环路中位最优，数字环路数量称王。</strong>九大家族中亚采样 PLL 中位 FoM −248 dB 最好；全数字 ADPLL/DPLL 有 352 篇，靠可移植性与校准能力占领了产量。环形振荡器尽管中位 FoM 比 LC 差约 12 dB，份额仍在涨——面积与调谐范围在投票。</p>
+<p><img decoding="async" src="https://cdn.jsdelivr.net/gh/ai4icer/phase-locked-loop-survey@main/figures/fig7_fom_category.png" alt="FoM by family" /><br />
+<img decoding="async" src="https://cdn.jsdelivr.net/gh/ai4icer/phase-locked-loop-survey@main/figures/fig6_arch_era.png" alt="Architecture share by era" /></p>
+<p><strong>报告纪律是最大的隐藏变量。</strong>抖动积分带只有 5% 的论文写明，分数杂散报告率 18%，参考杂散 24%。没有积分带的抖动数字，严格排名就是自欺欺人。数据库因此把 FoM 定位为扩散指标，并逐条保留出处、缺失写 NR、绝不插值。</p>
+<p><img decoding="async" src="https://cdn.jsdelivr.net/gh/ai4icer/phase-locked-loop-survey@main/figures/fig4_reporting.png" alt="Reporting rates" /></p>
+<h2>方法：学 WICS 与 ETH</h2>
+<p>数据库方法学学 Michigan WICS 超低功耗射频调研：一张主表、单位入表头、派生量活公式、筛选即重绘；对比图工作流学 ETH-EECIS PLL Survey（Davami &amp; Jang，MIT 许可，本库合并其 169 篇并署名）。FoM 统一重算 <code>10*log10[P(mW)·(σ/1s)²]</code>，归一化 FoM 单独存放不混用。逐篇核对覆盖存在性/年份/venue/内部一致性（Crossref 找到 93.6%），还抓出并修正了 ps/fs 单位混填这类让 FoM 错 60 dB 的坑。</p>
+<p><img decoding="async" src="https://cdn.jsdelivr.net/gh/ai4icer/phase-locked-loop-survey@main/figures/fig3_fom_year.png" alt="FoM trend by year" /></p>
+<h2>拿你的设计来比</h2>
+<p>克隆仓库后一条命令把自己的 PLL 以红星画进对比图：</p>
+<pre>python3 scripts/compare_my_design.py --power 5 --jitter 80 --spur -72 --name "My PLL"</pre>
+<p>数据库每周一自动增补新文献并推送 GitHub。代码 MIT、数据 CC-BY 4.0（ETH 子集 MIT）。缺论文或指标有误，欢迎在 GitHub 开 issue——每个数据点都要求出处。</p>
+<p><em>English abstract: A living survey of 1,196 silicon PLL designs (2003–2026) across 13 venues, with uniformly recomputed jitter–power FoM, a reporting audit (integration band stated for only 5%), and a 20-page review, “From Charge-Pump Loops to Femtosecond Synthesis.” Database, figures and paper: <a href="https://github.com/ai4icer/phase-locked-loop-survey">github.com/ai4icer/phase-locked-loop-survey</a>.</em></p>
+<footer>静态镜像 · 原站 <a href='https://karing-node.duckdns.org:8443/'>Hill 的 IC 与 AI 笔记</a></footer></body></html>

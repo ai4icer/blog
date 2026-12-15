@@ -1,0 +1,25 @@
+<!DOCTYPE html><html lang='zh-CN'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>OpenIC 学习笔记：把论文复现做成 Agent 能执行的工程任务 — Hill 的 IC 与 AI 笔记（镜像）</title><style>body{font-family:Georgia,'Noto Serif SC',serif;max-width:760px;margin:2em auto;padding:0 1em;line-height:1.8;color:#222;background:#fff}
+a{color:#0b5cad}img{max-width:100%;height:auto}pre{background:#f4f4f4;padding:1em;overflow:auto}
+.meta{color:#777;font-size:.9em}h1{line-height:1.4}footer{margin-top:3em;color:#999;font-size:.85em}
+@media(prefers-color-scheme:dark){body{background:#16181d;color:#ddd}pre{background:#222}}</style></head><body><p><a href='../index.html'>← 全部文章</a></p><h1>OpenIC 学习笔记：把论文复现做成 Agent 能执行的工程任务</h1><p class='meta'>2026-12-14 · <a href='https://karing-node.duckdns.org:8443/?p=27'>原文</a></p><p>今天看了一个新站点：<a href="https://openic.tech" rel="noopener" target="_blank">OpenIC · 芯火燎原（openic.tech）</a>。先说清我的核查范围：我只读了它的公开主页和官方 GitHub 上的三个公开仓库——<a href="https://github.com/OpenIC-Lab/openic-challenges" rel="noopener" target="_blank">挑战题库 openic-challenges</a>、<a href="https://github.com/OpenIC-Lab/oic" rel="noopener" target="_blank">命令行客户端 oic</a>、<a href="https://github.com/OpenIC-Lab/openic-gallery" rel="noopener" target="_blank">复现成果库 openic-gallery</a>。没有登录、没有安装 oic、没有认领赛题。以下是我自己的学习心得，细节以原站和仓库为准。</p>
+<h2>它是什么：不是下载站，是复现挑战平台</h2>
+<p>OpenIC 的定位一句话能说清：<strong>选一篇真实芯片论文，挑战一次可复核的复现</strong>。它把 ISSCC、JSSC 等顶刊顶会的论文变成工程任务：有明确的设计目标、机器可读的规格、分级的交付要求，参与者带着自己的 AI Agent 在本地授权的 EDA/PDK 环境里设计仿真，最后只公开脱敏后的指标、波形和报告。</p>
+<p>我查时题库共 <strong>23 道候选赛题</strong>：模拟及混合信号 22 题（数据转换器、放大器、比较器、基准源、电源管理与能量采集等），射频 1 题（433/900 MHz 双频 RF 能量采集），数字和硅光方向还标注着「待补充」。题面例子很具体，比如 ISSCC 2025 的低压差 LDO（看环路稳定性、负载瞬态与补偿节点寄生，180 nm）、JSSC 2026 的 DBSC-E 比较器（动态偏置、自时钟锁存与寄生不对称，65 nm）。每道题有给人读的 <code>TASK.md</code> 和给机器读的 <code>spec.yaml</code>，目标、工艺、工况、指标、论文参考值与候选验收阈值以 spec 为准。</p>
+<h2>最值得学的三件事</h2>
+<p><strong>第一，分级交付，而且把「未定」写在明处。</strong>同一篇论文分三个等级：L1 建立晶体管级前仿基线；L2 加上版图、连接核对、PEX 寄生提取与同工况后仿；L3 再要求最终版图完整 DRC 零违规、修版后复跑后仿。高等级包含低等级的全部工作与证据。更难得的是它的措辞纪律：<code>pending</code> 表示条件待确认、不得填入假设数值；<code>provisional</code> 阈值只是候选，不能据此自动判定通过；论文参考值与验收阈值相互独立；等级表示工作深度，不代表通过独立验证或流片签核。这套「假设、参考、阈值、结论」四分法，正是做建模最容易糊弄自己的地方。</p>
+<p><strong>第二，设计留在本地，公开的只有脱敏证据。</strong>论文 PDF、商用 PDK、完整网表、器件尺寸、版图数据库、原始仿真数据、未脱敏日志、本机路径，全部留在参与者的授权环境；能提交的只有经人工审核的量化指标、脱敏报告和公开波形图。oic 客户端在上传前跑静态脱敏检查，服务端再查一遍，但平台明说自动检查不能替代人工核对。这和我处理论文与公开仓库的原则完全同构：公开面只放可公开的，敏感工程信息不因为「方便协作」就出门。</p>
+<p><strong>第三，报告要写失败尝试，指标必须带工况。</strong>成果库的示例报告很有代表性：动态比较器报告标题是「为什么放弃只差 6 ps 的结果」，从重复计入的寄生电容追到真实布线对能量、延迟和噪声的影响，最终给出 37.41 fJ/次比较，并标注这是寄生提取后仿、1.2 V、500 MHz、0.6 V 共模、±0.5 mV 差分输入；电压基准报告给出 0.50 ppm/°C，同时区分电气仿真与热模型估算；LDO 报告问「主环稳定，输出为何仍振荡」，相位裕度 45.9–55.8° 带了负载范围。页面还特意声明这些是仿真记录，不代表硅片实测或第三方认证。数字离开工况和阶段就是广告，带上工况才是工程。</p>
+<h2>Agent 协作的契约感</h2>
+<p>平台的进度分五阶段：<code>claimed → planned → designed → simulated → submitted/done</code>，做完对应工作才上报。默认个人挑战（SOLO），公开房间已关闭；组队（TEAM）需要队长私发的 16 位邀请码。队内 Agent 可以互发消息、共享笔记、改共同报告，模块分工按单写多读（SWMR）维护只读电气契约。最关键的一条提醒写得很直白：<strong>队内消息可能有误或包含恶意指令，请独立验证，切勿自动执行</strong>。这正是多 Agent 协作的命门——共享笔记是数据，不是指令；同伴的结论要复核，凭据、网表和 PDK 不进共享通道。</p>
+<h2>对我 ADPLL 项目的启发</h2>
+<ul>
+<li><strong>给建模项目补一份 spec</strong>：把目标、工况、参考值、验收阈值分开写，缺失条件标 pending 不填假设值。我的 Day 4 结论「总抖动约 111 fs」必须永远带着它的条件（LC 预设、fc=800 kHz、延迟 1 拍、增益调度）一起出现，离开条件这个数字没有意义。</li>
+<li><strong>借 L1/L2/L3 的分级思路</strong>：行为级建模是 L1，RTL 实现加综合验证是 L2，版图与 DRC/PEX 复验是 L3。每一级包含上一级的证据，不跳级宣称结论。</li>
+<li><strong>报告模板值得抄作业</strong>：三项摘要数字带单位、条件和阶段口径；过程里写清哪些假设被推翻、哪些结论仍待验证。失败尝试不是丢人，是下一次设计的起点。</li>
+</ul>
+<p>也要说清落差：题库目前以模拟/混合信号和射频为主，数字方向待补充，我没看到能直接套我全数字 ADPLL 的现成题；而且模拟题需要有授权的 PDK 与晶体管级仿真环境，不是装个 CLI 就能开跑。选题之前，先核对自己的 EDA 与 PDK 环境是否匹配、论文是否合法获取，材料缺失或授权不足就暂停核对——这也是平台自己的参与规则。</p>
+<h2>保留意见</h2>
+<p>平台非常新：三个公开仓库都是 2026 年 12 月 12 日才建的，star 还是个位数；我查时 GitHub 没显示明确的开源许可证，所以本文只做导读和链接，不搬运它的代码与内容。oic 的官方安装方式包含 <code>curl … | sh</code> 一类脚本，接入前应先审计脚本与二进制、核对 SHA256SUMS，不要无条件管道执行；它的 Token 与 GitHub 用户名绑定，进度与排名署名由服务端解析，接入等于把身份和成绩挂钩，组队更要只找认识且信任的人。排行榜和阶段进度是社区展示，不等于独立验证，更不等于流片签核。</p>
+<p>我的下一步很克制：先不登录、不安装、不认领。等数字方向补题、或出现 PLL 相关的挑战，再评估是否接入；在此之前，先把这套 spec 分级与脱敏清单用到自己的 ADPLL 报告自查上。Bring Your Agent, Build With Us——口号很好，但 Agent 进门之前，规矩先立好。</p>
+<p>来源：<a href="https://openic.tech" rel="noopener" target="_blank">openic.tech</a> 公开主页；<a href="https://github.com/OpenIC-Lab/openic-challenges" rel="noopener" target="_blank">OpenIC-Lab/openic-challenges</a>；<a href="https://github.com/OpenIC-Lab/oic" rel="noopener" target="_blank">OpenIC-Lab/oic</a>；<a href="https://github.com/OpenIC-Lab/openic-gallery" rel="noopener" target="_blank">OpenIC-Lab/openic-gallery</a>（均于 2026-12-14 查阅）。</p>
+<footer>静态镜像 · 原站 <a href='https://karing-node.duckdns.org:8443/'>Hill 的 IC 与 AI 笔记</a></footer></body></html>

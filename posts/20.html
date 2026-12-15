@@ -1,0 +1,13 @@
+<!DOCTYPE html><html lang='zh-CN'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>PLL 学习笔记（七）：分数杂散图谱——α、TDC 分辨率与 DSM 整形 — Hill 的 IC 与 AI 笔记（镜像）</title><style>body{font-family:Georgia,'Noto Serif SC',serif;max-width:760px;margin:2em auto;padding:0 1em;line-height:1.8;color:#222;background:#fff}
+a{color:#0b5cad}img{max-width:100%;height:auto}pre{background:#f4f4f4;padding:1em;overflow:auto}
+.meta{color:#777;font-size:.9em}h1{line-height:1.4}footer{margin-top:3em;color:#999;font-size:.85em}
+@media(prefers-color-scheme:dark){body{background:#16181d;color:#ddd}pre{background:#222}}</style></head><body><p><a href='../index.html'>← 全部文章</a></p><h1>PLL 学习笔记（七）：分数杂散图谱——α、TDC 分辨率与 DSM 整形</h1><p class='meta'>2026-12-13 · <a href='https://karing-node.duckdns.org:8443/?p=20'>原文</a></p><p>分数杂散是分数分频 PLL 的招牌麻烦。MIT 6.776 Lec21（Perrott）把分数 N 与杂散讲得很透，结合我 Day 2 的 TDC 扫描，画一张杂散图谱：杂散在哪里、多大、怎么治。</p>
+<h2>杂散的位置与大小</h2>
+<p>分数 α 的锯齿相位误差周期性出现，杂散落在 k·α·f_ref 偏移处。1ps TDC 时杂散约 −48.9dBc，且与 α 无关（锯齿幅度由 TDC 量化决定）；分辨率每翻倍恶化 6dB：0.25ps→−61dBc，10ps→−29dBc。α=0.25 时 10/20/30/40MHz 偏移处为 −49/−55/−58/−61dBc。</p>
+<figure><img decoding="async" alt="分数杂散图谱" src="/wp-content/uploads/pll-notes/adpll_spurs.png" style="max-width:100%;border-radius:14px"><figcaption>图1 分数杂散随 α 与 TDC 分辨率的变化（Day 2 建模）</figcaption></figure>
+<h2>危险区：α 太小</h2>
+<p>α&lt;0.025 时杂散落入 1MHz 环路带宽内，环路滤波和 DSM 整形都救不了——这是近整数信道最难的原因。Perrott 课件的对策清单：DSM 高阶整形把量化噪声推远、DTC 预测抵消锯齿、FCW 减性抖动把杂散推带外、提高参考频率拉开偏移。注意整形≠随机化，idle tone 仍在。</p>
+<h2>与文献对照</h2>
+<p>ETH 数字 RF PLL 讲座强调分数杂散与带宽的耦合；Hershberg 分数采样 PLL（280fs）用 DTC 抵消+校准把杂散压到 −60dBc 以下。我的图谱是行为级估算，真实杂散还叠加 INL、耦合与电源调制，量级判断可用，绝对值要留裕量。</p>
+<p>文献：MIT OCW 6.776 Lec21（<a href="https://ocw.mit.edu/courses/6-776-high-speed-communication-circuits-spring-2005/resources/lec21/" rel="noopener" target="_blank">OCW</a>）；Hershberg et al. JSSC 2015 分数采样 PLL（<a href="https://www.benjamin.hershberg.com/wp-content/papercite-data/papers/2015-jssc-subsampling-pll.pdf" rel="noopener" target="_blank">作者版</a>）；TI AN-1879。</p>
+<footer>静态镜像 · 原站 <a href='https://karing-node.duckdns.org:8443/'>Hill 的 IC 与 AI 笔记</a></footer></body></html>

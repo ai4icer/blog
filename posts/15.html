@@ -1,0 +1,23 @@
+<!DOCTYPE html><html lang='zh-CN'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>PLL 学习笔记（二）：TDC 与 DTC——测时间与造时间 — Hill 的 IC 与 AI 笔记（镜像）</title><style>body{font-family:Georgia,'Noto Serif SC',serif;max-width:760px;margin:2em auto;padding:0 1em;line-height:1.8;color:#222;background:#fff}
+a{color:#0b5cad}img{max-width:100%;height:auto}pre{background:#f4f4f4;padding:1em;overflow:auto}
+.meta{color:#777;font-size:.9em}h1{line-height:1.4}footer{margin-top:3em;color:#999;font-size:.85em}
+@media(prefers-color-scheme:dark){body{background:#16181d;color:#ddd}pre{background:#222}}</style></head><body><p><a href='../index.html'>← 全部文章</a></p><h1>PLL 学习笔记（二）：TDC 与 DTC——测时间与造时间</h1><p class='meta'>2026-12-13 · <a href='https://karing-node.duckdns.org:8443/?p=15'>原文</a></p><p>TDC 和 DTC 是一对镜像：TDC 把时间差量化成数字码，是 ADPLL 的鉴相器；DTC 把数字码变成 fs 级精确延时，用来在参考路径上抵消小数分频的锯齿相位误差。理解两者的量化与非线性，就理解了分数 PLL 带内相噪与小数杂散的大半来源。</p>
+<h2>TDC 量化噪声如何变成带内相噪</h2>
+<p>延迟线 TDC 本质是时间域的 flash ADC：LSB 为 Δt 时，量化误差在均匀分布假设下功率为 Δt²/12，换算到输出相位要乘以 (2π/T_VCO)² 并除以参考速率，得到带内相噪地板。我的基线模型里 1ps TDC、40MHz 参考、3.6GHz 输出对应约 −119.7dBc/Hz 地板，与公式吻合。注意区分物理 LSB、单次精度、等效分辨率与积分噪声，四个数不能混用；量化误差只有在输入抖动足够大、误差近似白噪声时才满足 Δ²/12，抖动太小会出现增益塌陷与死区。</p>
+<h2>更细的 TDC：Vernier、时间放大、GRO 整形</h2>
+<p>亚门延迟分辨率靠结构换：Vernier 用两条延迟之差，时间放大器先放大残差再量化，门控环振（GRO）把本次残差留到下次相减，实现一阶噪声整形——误差变成残差之差，低频被压低。SRO/IRO 解决停振问题，MASH ΔΣ-TDC 用残差传递加数字消除做更高阶整形。整形阶数不是越高越好：阶数与环路带宽之间存在最优点，高频整形噪声会被环路与非线性折回带内。</p>
+<h2>DTC：K_DTC 换算与 range reduction</h2>
+<p>DTC 码由预测的量化误差 q[k] 换算：K_DTC=T_VCO/Δt_res。关键结论是 DTC 噪声功率正比于延时范围 DR、FoM 正比于 DR²，所以 range reduction（让 DTC 少干活）是核心招：双沿重定时把范围减半，参考相位选择可缩到 1/8。噪声机理也直观：电压噪声除以边沿斜率就是时间噪声，斜率越缓、范围越大，噪声越大。</p>
+<h2>非线性：INL 如何变成杂散</h2>
+<p>variable-slope DTC 的延时随码非线性变化，INL 曲线与周期性锯齿误差相乘，在频域产生小数杂散；二次/三次 INL 形状不同、危害不同，要分别校正。校准分两类：增益误差（斜率）与 INL（形状）。手段包括分段线性预失真 LUT、sign-LMS 在线校准（只需要误差符号）、多 DTC 相移平均、斩波随机翻转偶次 INL 符号、以及结构上恒定斜率充电（Ru、Chen、Dartizio 等路线）。测 fs 级 INL 靠频谱法或片上 ΔΣ BIST，码密度测试则用于 TDC 的 DNL/INL。</p>
+<h2>谁预测、谁测量</h2>
+<p>DTC+TDC 分工是 DTC 预测并抵消大部分误差、TDC 测残差；DTC+BBPD 则把鉴相压到 1 bit，靠 DTC 精度与后台校准维持线性。DTC 误差在环路中的可观测性由 S(s)/T(s) 决定，校准环与主环要做时标分离。占空比误差、电源记忆效应（同码不同延时）是容易漏掉的二阶项。</p>
+<h2>易错点清单</h2>
+<ul>
+<li>用 Δ²/12 估噪声却不检查抖动是否足够把量化误差白化。</li>
+<li>只压 LSB 不管 INL，杂散比噪声先爆。</li>
+<li>DTC 范围贪大，噪声与非线性一起涨。</li>
+<li>校准环与主环同速互相打架。</li>
+</ul>
+<p>来源与延伸阅读：本文为个人学习整理，知识框架参考 <a href="https://rf-fieldwork.com/" rel="noopener" target="_blank">RF-FIELDWORK</a> 与 <a href="https://pll-vco-hub.pages.dev/" rel="noopener" target="_blank">PLL-VCO-hub</a> 的公开知识卡片，公式与结论请回原站及原始文献核对。</p>
+<footer>静态镜像 · 原站 <a href='https://karing-node.duckdns.org:8443/'>Hill 的 IC 与 AI 笔记</a></footer></body></html>

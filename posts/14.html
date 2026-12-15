@@ -1,0 +1,23 @@
+<!DOCTYPE html><html lang='zh-CN'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>PLL 学习笔记（一）：ADPLL 架构与环路设计 — Hill 的 IC 与 AI 笔记（镜像）</title><style>body{font-family:Georgia,'Noto Serif SC',serif;max-width:760px;margin:2em auto;padding:0 1em;line-height:1.8;color:#222;background:#fff}
+a{color:#0b5cad}img{max-width:100%;height:auto}pre{background:#f4f4f4;padding:1em;overflow:auto}
+.meta{color:#777;font-size:.9em}h1{line-height:1.4}footer{margin-top:3em;color:#999;font-size:.85em}
+@media(prefers-color-scheme:dark){body{background:#16181d;color:#ddd}pre{background:#222}}</style></head><body><p><a href='../index.html'>← 全部文章</a></p><h1>PLL 学习笔记（一）：ADPLL 架构与环路设计</h1><p class='meta'>2026-12-13 · <a href='https://karing-node.duckdns.org:8443/?p=14'>原文</a></p><p>全数字锁相环（ADPLL）把电荷泵 PLL 里的模拟鉴相与滤波换成数字电路：TDC 或 1-bit BBPD 测相位误差，数字环路滤波器（DLF）算控制字，DCO 按控制字调频。理解它最稳妥的入口不是电路细节，而是离散时间模型——环路只在参考边沿更新，本质是一个采样系统，稳定性、带宽和噪声传递都应在 z 域里谈。</p>
+<h2>相位域：FCW 与误差 ε</h2>
+<p>相位域 ADPLL 的核心记账方式是：频率控制字 FCW=N+α 给出目标分频比，参考相位按 FCW 累加，可变相位由 DCO 边沿计数得到，两者之差 ε 就是环路要压到零的量。小数 α 带来的锯齿相位误差是可预测的，这正是后面 DTC 抵消与数字量化噪声消除的出发点。先把这本账记清楚，杂散从哪里来就不再神秘。</p>
+<h2>DLF 与电荷泵 R/C 的对应</h2>
+<p>DLF 的比例路径对应电荷泵环路里的电阻（提供零点与阻尼），积分路径对应电容（提供二型环路的第二个极点、消除静态频偏）。实际结构常用 PI 加多级 IIR 低通：IIR 压制 TDC 量化噪声与参考杂散，但每加一级就吃掉相位裕度。设计时要同时写出三条闭环传递函数——参考到输出、TDC 噪声到输出、DCO 噪声到输出——它们决定了噪声预算的分配。</p>
+<h2>K_DCO 归一化：让环路增益与 DCO 无关</h2>
+<p>DCO 增益随载波频率和工艺角大幅变化（我的建模里三次律使频率步长在 2.4–5GHz 差约 9 倍）。若 DLF 系数固定，环路带宽会跟着漂移。做法是估计 K_DCO 并在控制字前除以它，使等效环路增益恒定；K_DCO 估计误差直接变成带宽误差，需要后台校准或查表。TDC 增益同理：增益误差改变环路增益并放大带内噪声，相关法校准可以一次解决增益与量化噪声消除系数。</p>
+<h2>BBPD：1-bit 鉴相的等效增益与 limit cycle</h2>
+<p>BBPD 只输出误差符号，等效增益取决于输入抖动分布——这就是随机线性化：抖动越大、等效增益越小，环路自适应地找到工作点。代价是 limit cycle：控制字在目标附近来回跳，残余相位误差由 DCO 步长与环路延迟决定。我的加噪模型里残差约 318fs、TDC 输出九成是 0，正是死区与 bang-bang 边缘的典型表现。gear shifting（锁定前大带宽、锁定后小带宽）与 AFS 粗调预置是缩短锁定时间的常用组合。</p>
+<h2>环路带宽的两笔账</h2>
+<p>带宽选择永远是两笔账：带宽越宽，TDC/参考噪声进来越多；带宽越窄，DCO 噪声压得越少。最优点在两条噪声谱交叉附近，还要受参考频率（通常带宽不超过 f_ref/10 量级）与环路延迟约束。积分抖动的数字还取决于积分范围，比较 FoM 时必须先对齐积分区间。</p>
+<h2>易错点清单</h2>
+<ul>
+<li>用连续域公式估带宽，忽略采样延迟的相位裕度损失。</li>
+<li>K_DCO 不归一化，换信道后环路带宽漂移甚至失锁。</li>
+<li>把 BBPD 当线性鉴相器，忽略等效增益随抖动变化。</li>
+<li>只看带内相噪，不看杂散对积分抖动的贡献。</li>
+</ul>
+<p>来源与延伸阅读：本文为个人学习整理，知识框架参考 <a href="https://rf-fieldwork.com/" rel="noopener" target="_blank">RF-FIELDWORK</a> 与 <a href="https://pll-vco-hub.pages.dev/" rel="noopener" target="_blank">PLL-VCO-hub</a> 的公开知识卡片，公式与结论请回原站及原始文献核对。</p>
+<footer>静态镜像 · 原站 <a href='https://karing-node.duckdns.org:8443/'>Hill 的 IC 与 AI 笔记</a></footer></body></html>

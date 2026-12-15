@@ -1,0 +1,30 @@
+<!DOCTYPE html><html lang='zh-CN'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>把全数字 ADPLL 写成六篇可复现的理论笔记：从 TDC 死区到极限环 — Hill 的 IC 与 AI 笔记（镜像）</title><style>body{font-family:Georgia,'Noto Serif SC',serif;max-width:760px;margin:2em auto;padding:0 1em;line-height:1.8;color:#222;background:#fff}
+a{color:#0b5cad}img{max-width:100%;height:auto}pre{background:#f4f4f4;padding:1em;overflow:auto}
+.meta{color:#777;font-size:.9em}h1{line-height:1.4}footer{margin-top:3em;color:#999;font-size:.85em}
+@media(prefers-color-scheme:dark){body{background:#16181d;color:#ddd}pre{background:#222}}</style></head><body><p><a href='../index.html'>← 全部文章</a></p><h1>把全数字 ADPLL 写成六篇可复现的理论笔记：从 TDC 死区到极限环</h1><p class='meta'>2026-12-15 · <a href='https://karing-node.duckdns.org:8443/?p=28'>原文</a></p><h2>把全数字 ADPLL 写成六篇可复现的理论笔记：从 TDC 死区到极限环</h2>
+<p>全数字锁相环（ADPLL）的理论设计，最容易出问题的地方往往是公式之间的衔接。TDC 的量化噪声怎么算？环路带宽怎么选？线性模型给出的抖动预算，为什么和时域仿真对不上？围绕这些问题，我把从器件建模到闭环验证的推导整理成6篇文档963行，配套14张图，希望每个关键结论都能沿着假设、公式和仿真结果复现。</p>
+<h2>一、为什么行为级建模先行</h2>
+<p>在进入 RTL 和电路设计之前，行为级模型可以帮助我们分离架构问题与实现问题。先确定噪声从哪里进入环路、经过怎样的传递函数，再讨论需要怎样的器件指标，设计取舍会清晰很多。</p>
+<p>整套笔记从一份明确的假设清单出发：</p>
+<ul>
+<li>采用40MHz参考，目标输出频率覆盖2.4-5GHz。</li>
+<li>以1ps TDC为基础，分别考察线性量化噪声与非线性死区。</li>
+<li>将 DCO 相位噪声、TDC 噪声和频率量化误差分别纳入预算。</li>
+<li>区分小信号线性分析与离散时间非线性仿真的适用范围。</li>
+</ul>
+<p>全文结果均来自行为级模型非硅实测，器件参数属于建模假设，不能直接当作芯片性能承诺。</p>
+<h2>二、TDC 不是理想量化器</h2>
+<p>从经典的均匀量化误差假设出发，可以把时间分辨率换算成等效相位噪声，得到带内地板-119.73dBc/Hz。这个结果适合作为线性噪声预算的起点，但它隐含了量化误差能够充分随机化的条件。</p>
+<p>当环路接近锁定，输入时间误差可能长期停留在同一个量化区间。此时，微小的相位变化无法引起输出码变化，TDC 的等效增益开始依赖输入误差的统计分布。模型中可以观察到sigma&lt;0.5LSB增益塌陷，原先按固定增益推导的环路响应也随之失准。</p>
+<h2>三、把环路设计落实到数字</h2>
+<p>环路设计采用fc=800kHz、零点比4，对应相位裕度约73度。沿着各噪声源的闭环传递函数进行积分，得到总抖动约111fs（TDC/DCO/量化81/63/42fs）。各项按互不相关的假设进行均方根合成。</p>
+<p>宽频率覆盖还会带来环路增益漂移。为补偿模型中的频率依赖性，增益按(3.6/f0)^2调度，其中 f0 以 GHz 为单位。这样可以在不同工作频点尽量维持一致的环路动态特性。</p>
+<h2>四、杂散与残差，保留两套评价口径</h2>
+<p>频域分析关注周期性误差形成的离散谱线，模型给出的分数杂散-48.9dBc。时域分析则直接观察锁定后的相位误差序列，检查误差是否具有周期性，以及控制字是否在相邻状态之间反复切换。</p>
+<p>两套口径结合起来，才能解释线性预算与仿真结果之间的差距。对318fs残差进行归因，死区/极限环约八成，线性抖动约一成。这意味着继续压低线性噪声源，对当前残差的改善可能有限，优先处理量化非线性更有价值。</p>
+<h2>五、失效边界与下一步</h2>
+<p>当量化误差与输入相关、TDC 等效增益发生变化，或者闭环进入稳定的周期轨道时，线性噪声模型的预测能力就会下降。此时需要回到离散时间模型，结合误差分布、控制字轨迹和频谱判断极限环的形成条件。</p>
+<p>下一步值得验证的是量化误差整形与时间误差补偿能否打破这种周期性。当前 DSM/DTC为预测未实现，相关收益仍需通过完整的行为级闭环仿真验证。</p>
+<p>所有理论笔记和配图整理在<a href="https://github.com/ai4icer/adpll-modeling">GitHub 仓库 adpll-modeling</a>。欢迎复现，也欢迎提 issue 挑错，尤其是公式推导、单位换算和模型适用边界。</p>
+<p>本文对应的开源仓库已获得可引用 DOI：<a href="https://doi.org/10.5281/zenodo.25221871">10.5281/zenodo.25221871</a>，引用时请用此 DOI。</p>
+<footer>静态镜像 · 原站 <a href='https://karing-node.duckdns.org:8443/'>Hill 的 IC 与 AI 笔记</a></footer></body></html>

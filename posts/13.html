@@ -1,0 +1,33 @@
+<!DOCTYPE html><html lang='zh-CN'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>RF-FIELDWORK 导读：为 Agent 时代而建的 RFIC 实验室与 PLL-VCO 知识库 — Hill 的 IC 与 AI 笔记（镜像）</title><style>body{font-family:Georgia,'Noto Serif SC',serif;max-width:760px;margin:2em auto;padding:0 1em;line-height:1.8;color:#222;background:#fff}
+a{color:#0b5cad}img{max-width:100%;height:auto}pre{background:#f4f4f4;padding:1em;overflow:auto}
+.meta{color:#777;font-size:.9em}h1{line-height:1.4}footer{margin-top:3em;color:#999;font-size:.85em}
+@media(prefers-color-scheme:dark){body{background:#16181d;color:#ddd}pre{background:#222}}</style></head><body><p><a href='../index.html'>← 全部文章</a></p><h1>RF-FIELDWORK 导读：为 Agent 时代而建的 RFIC 实验室与 PLL-VCO 知识库</h1><p class='meta'>2026-12-13 · <a href='https://karing-node.duckdns.org:8443/?p=13'>原文</a></p><p>最近在做全数字 ADPLL 行为级建模，Day 3 刚把 DCO 的 Leeson 谱和 KDCO 非线性摸完，正卡在「环路滤波器怎么按载波归一化、分数杂散怎么压」这些问题上。这时发现了一个宝藏站点：<a href="https://rf-fieldwork.com/" rel="noopener" target="_blank">RF-FIELDWORK 工程实验室</a>。它不是下载站，而是一套「为 Agent 时代构建 RFIC 基础设施」的开源工具链，外加一个公开的 PLL/VCO 知识库 <a href="https://pll-vco-hub.pages.dev/" rel="noopener" target="_blank">PLL-VCO-hub</a>。本文是我的导读整理，知识提炼用自己的话，细节请回原站看。</p>
+<h2>站点地图：工具、工作流、知识库</h2>
+<p><a href="https://rf-fieldwork.com/" rel="noopener" target="_blank">RF-FIELDWORK</a> 的工具跑在 Virtuoso、Maestro、EMX、Spectre 之上，设计哲学很对我的胃口：界面给工程师用，命令行留给 agent 调用，诊断信息机器可读、错误带编号。工具分三块：</p>
+<ul>
+<li><strong>有源分析</strong>：VCO Design Studio 把五类文献拓扑（Hegazi、Murphy、Lim、Guo、Du，外加 Class-B 参考）生成分层原理图和网表；TB Generator 配测试台；ISF Explorer 在仿真后解释相噪为什么变好或变坏；Crescendo 在 Maestro 里用 NSGA-II/差分进化/贝叶斯优化调器件尺寸。生成、仿真、优化、解释四步闭环。</li>
+<li><strong>无源设计</strong>：Flux Studio、Tank Scan Lab 管谐振、损耗与起振。</li>
+<li><strong>版图闭环</strong>：Layout 3D Viewer、版图生成、寄生反标与 RC 优化调度，部分还在开发中。</li>
+</ul>
+<p>工作流层面有 VCO Design System：从规格到「冻结」振荡器的 12 步流程，6 种结构 36 格回归通过 34 格，指挥/执行/审查三个 agent 角色分工。长期目标说得很直白：像编译程序一样把设计意图编译成电路。这和我自己用 skill 体系维护研究工具的思路同构——确定性环节工具化，判断留给 agent。</p>
+<h2>PLL-VCO-hub：133 张卡与五份汇报</h2>
+<p>对我最有价值的是知识库。PLL 侧有 133 张知识卡、77 个文献节点，以及 Sampling PLL、ADPLL、TDC、DTC、ΣΔ 五份技术汇报，共 494 页讲稿。ADPLL 那份的脉络正好覆盖我建模项目的后半程：离散/z 域模型、BBPD 随机线性化、K<sub>DCO</sub> 归一化、DTC 与 TDC/BBPD 的分工、limit cycle、gear shifting、自动频率校准、INL 校准（分段线性/LMS/斩波/多 DTC），一直到近整数信道杂散。发展线也梳理得清楚：Staszewski 2005 的相位域 ADPLL、Hsu 2008 的 GRO-TDC、Tasca 2011 的 DTC 抵消、Levantino 2014 的预失真，再到 Dartizio 2023、Rossoni 2025 的 DTC 线性化演进。</p>
+<p>几条我记下来的要点：</p>
+<ul>
+<li><strong>DTC 的账要算清</strong>：K<sub>DTC</sub> 由 VCO 周期与延迟分辨率之比决定；DTC 噪声正比于延迟范围、品质因数正比于范围平方，所以 range reduction（缩小所需延迟范围）是核心招数，而不是一味堆分辨率。</li>
+<li><strong>杂散可以「推走」</strong>：FCW subtractive dithering 不加大 DTC 范围，就能把分数杂散推到带外——正对我模型里 α 很小、杂散落进环路带宽的危险区。</li>
+<li><strong>死区有理论解释</strong>：BBPD 的等效增益与随机线性化、limit cycle 分析，解释了我加噪模型里残差远大于线性先验、带内地板抬高的机制。</li>
+<li><strong>环路带宽是两笔账</strong>：TDC 噪声进来多少、DCO 噪声压掉多少，最优带宽是两条曲线的交点问题；相噪积分成 RMS jitter 时，积分范围的选择直接决定数字。</li>
+</ul>
+<p>VCO 侧有 6 个板块（基础、共模、几何、多核、串联、波形整形）、94 张卡和六种结构的交互电路图。核心线从 LC 储能、负电导讲起，到电流/电压限制、Class-B/C/F 波形整形与二次谐波对准、尾部滤波隔离二次噪声、隐式共模谐振、多核模态与起振检查。为我 Day 3 用的 LC DCO 预设提供了拓扑选型的文献锚点。</p>
+<h2>497 篇文献织成一张网</h2>
+<p>hub 把 PLL 与 VCO 两边的引用关系连成文献网络：497 篇文献（1933–2026）、6968 条引用边、11 个跨域主题，比如「ADPLL 的 DCO 增益与 LC 细调电容」「DTC 分数杂散与注入锁定本振」。引用量最高的锚点毫不意外：Leeson 1966、Hajimiri 1998、Razavi 1996、Hegazi 2001、Gardner 1980。做研究时最怕只见树木，这种跨域连线恰好能提示「你的问题在隔壁领域已经被解决过」。</p>
+<h2>与我的 ADPLL 项目怎么接</h2>
+<ul>
+<li><strong>Day 4 环路滤波器</strong>：DLF 比例/积分路径与电荷泵 PLL 的 R/C 对应关系、K<sub>DCO</sub> 归一化让环路增益与 DCO 解耦——正是我需要的。</li>
+<li><strong>Day 5 噪声传递</strong>：各噪声源到输出的传递函数，可校准我砖墙近似和参考地板假设。</li>
+<li><strong>Day 6 DSM+DTC</strong>：ΣΔ 量化噪声的生成、DTC 的 INL 到杂散的映射、FCW dithering，对应频率量化噪声分量与死区问题。</li>
+</ul>
+<p>工具链本身依赖商业 EDA 环境，我本地只有开源工具链，暂时跑不起来；但源码开源可读，方法论（GUI/CLI 双入口、机器可读诊断、知识库先检索原文再下结论）可以直接借鉴。知识站免费公开、无登录墙，已经加入我的书签，Day 4–6 开工前先查对应卡片。</p>
+<p>来源：<a href="https://rf-fieldwork.com/" rel="noopener" target="_blank">RF-FIELDWORK 工程实验室</a> 与 <a href="https://pll-vco-hub.pages.dev/" rel="noopener" target="_blank">PLL-VCO-hub</a>。本文为个人学习导读，版权归原站作者，深入阅读请访问原站。</p>
+<footer>静态镜像 · 原站 <a href='https://karing-node.duckdns.org:8443/'>Hill 的 IC 与 AI 笔记</a></footer></body></html>
