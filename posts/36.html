@@ -1,0 +1,51 @@
+<!DOCTYPE html><html lang='zh-CN'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>工程更新日志（一）：ADPLL 收官、PLL 数据库 1,201 篇与 harness 学习 — IC 与 AI 笔记（镜像）</title><style>
+*{box-sizing:border-box}body{font-family:-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;margin:0;background:#f4f6fb;color:#26304d;line-height:1.7}
+a{color:#d6336c;text-decoration:none}img{max-width:100%;height:auto}pre{background:#f4f4f4;padding:1em;overflow:auto;border-radius:10px}
+.wrap{max-width:1140px;margin:0 auto;padding:0 18px 40px}
+header.site{background:linear-gradient(135deg,#2b3a67,#7a4a8c 60%,#d6336c);color:#fff;padding:110px 18px 64px;text-align:center}
+.topbar{position:fixed;top:0;left:0;right:0;z-index:10;display:flex;justify-content:space-between;align-items:center;gap:14px;padding:12px 22px;background:linear-gradient(180deg,rgba(10,14,40,.55),transparent);backdrop-filter:blur(8px)}
+.topbar .logo{color:#fff;font-weight:800;font-size:1.15rem;white-space:nowrap}
+.topbar nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.topbar nav a{color:#fff;font-size:14px;font-weight:700;padding:7px 12px;border-radius:999px;white-space:nowrap}
+.topbar nav a:hover{background:linear-gradient(135deg,#ff7aa2,#ffb36b)}
+header.site h1{margin:0;font-size:2rem}header.site p{opacity:.9;margin:.5em 0 0}
+.meta{color:#7a86a8;font-size:.88em}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 6px}
+.chip{border:1px solid rgba(214,51,108,.45);background:rgba(214,51,108,.08);border-radius:999px;padding:5px 14px;font-size:13px;font-weight:700;cursor:pointer;color:inherit}
+.chip.on,.chip:hover{background:linear-gradient(135deg,#ff7aa2,#ffb36b);color:#fff}
+.rec{margin:20px 0}.rec .card{display:flex;flex-direction:column}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:22px}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.grid{grid-template-columns:1fr}}
+.card{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 8px 28px rgba(30,40,90,.13);transition:transform .3s,box-shadow .3s;display:flex;flex-direction:column}
+.card:hover{transform:translateY(-6px);box-shadow:0 18px 42px rgba(214,51,108,.22)}
+.cover{min-height:150px;display:flex;align-items:flex-end;padding:16px;position:relative}
+.rec .cover{min-height:220px}
+.cover .ico{position:absolute;top:14px;right:18px;font-size:2.2rem;opacity:.9}
+.cover h2,.cover h3{color:#fff;margin:0;font-size:1.12rem;line-height:1.45;text-shadow:0 2px 10px rgba(0,0,0,.35)}
+.rec .cover h2{font-size:1.55rem}
+.body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.summary{color:#4a5578;font-size:.94rem;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;margin:0}
+.badges{display:flex;flex-wrap:wrap;gap:6px}
+.badge{font-size:11.5px;font-weight:700;border-radius:999px;padding:2px 9px}
+.badge.cat{background:linear-gradient(135deg,#ff7aa2,#ffb36b);color:#fff}
+.badge.tag{background:rgba(77,182,255,.16);color:#2b7fb8}
+.readmore{margin-top:auto;align-self:flex-start;background:linear-gradient(to right,#FF5E3A,#FF2A68);color:#fff!important;padding:6px 18px;border-radius:999px;font-size:.9rem;font-weight:700}
+article.post{max-width:820px;margin:2em auto;padding:0 18px;font-family:Georgia,'Noto Serif SC',serif;line-height:1.9}
+footer{margin-top:3em;color:#8a94b5;font-size:.88em;text-align:center;padding:22px}
+@media(prefers-color-scheme:dark){body{background:#141826;color:#dde4ff}.card{background:#1e2438}.summary{color:#aeb9dd}pre{background:#222}}
+</style></head><body><article class='post'><p><a href='../index.html'>← 全部文章</a></p><h1>工程更新日志（一）：ADPLL 收官、PLL 数据库 1,201 篇与 harness 学习</h1><p class='meta'>2026-12-22 · <a href='https://karing-node.duckdns.org:8443/?p=36'>原文</a></p><p>这个博客的工程都在 GitHub 上持续更新，博客本身却更新得慢。从今天起改个节奏：公开仓库有实质进展（新版本、新功能、里程碑）就发一篇工程日志，小修复攒成周更。这一篇先把最近几周的进展一次交代清楚。</p>
+<h2>ADPLL：九天建模收官</h2>
+<p><a href="https://github.com/ai4icer/adpll-modeling">adpll-modeling</a> 是一个全数字锁相环（TDC + 数字环路滤波器 + DCO，参考 40 MHz、输出 2.4–5 GHz）的行为级建模项目，九天走完调研、TDC、DCO、环路、噪声预算、ΣΔ 调制、锁定捕获、交互界面到集成验证。默认配置积分抖动 208 fs（100 Hz–20 MHz 积分带、good 参考档），最好配置 112 fs（premium 参考 + 0.5 ps TDC、约 956 kHz 环路带宽、同积分带）。需要强调口径：这是行为级模型结果，不是硅实测；报抖动不带积分带和参考档，就是耍流氓，这条纪律在仓库里写死了。Day 7–9 的锁定瞬态、界面与集成验证文档和代码已同步公开，论文 PDF 的数字也更新到了定版口径。</p>
+<h2>PLL 调研数据库：1,201 篇</h2>
+<p><a href="https://github.com/ai4icer/phase-locked-loop-survey">phase-locked-loop-survey</a> 把二十年硅基 PLL 文献整理成可复现的数据库，本周增补后共 1,201 篇（2023 年以来 158 篇）。口径不变：抖动必须带积分带、FoM 统一定义重算、缺失写 NR 绝不插值、杂散报告率单列。数据库合并了 ETH-EECIS 的公开数据（229 条），按要求署名 Davami &amp; Jang。本周增补里最值得看的是 55 nm 的 CS-Fusion（PFD-CP 与采样 PLL 合进单环），正好落在成熟 RF CMOS 节点档，后续会深挖。</p>
+<h2>analog-agent-skills v0.2.0</h2>
+<p><a href="https://github.com/ai4icer/analog-agent-skills">analog-agent-skills</a> 发布 v0.2.0：把模拟/PLL 设计里可复用的 agent 工作流（检查器、 worked examples、文献库方法论的脱敏版）整理成技能包。数字锚定 ADPLL 建模仓库，并标注行为级、非硅实测。思路是确定性环节工具化、模型只做编排，官方 checker 独立 replay 通过才算数——这套纪律来自一次对照实验：冻结拓扑的局部搜索输给了随机搜索加快速升级换拓扑，路由机制本身才是赢家，结论已经写成机器可查的门禁。</p>
+<h2>两个小仓库的今日修复</h2>
+<p><a href="https://github.com/ai4icer/deepseek-search-skill">deepseek-search-skill</a> 修了结果透传 ANSI/控制字符的问题，并给响应体加了 2 MiB 硬上限；<a href="https://github.com/ai4icer/ic-design-agent-skills">ic-design-agent-skills</a> 修了彩色 ANSI 日志漏检 Error/Warning 的解析 bug。都是小修复，但都带离线测试（17/17、14/14 通过），公开仓库的维护标准是真实改进加测试，不刷空提交。</p>
+<h2>学 HarnessAMS：AMS 设计 harness 的另一种形态</h2>
+<p>最近系统学习了开源的 HarnessAMS 与 SmartAnaSim（MIT）：不自动化 GUI、把点工具 CLI 化、agent 在 Virtuoso 外编排不占 license、网表预检五族、psfascii 解析、S 参数提取、扫描契约与轮询语义。已在本机隔离环境把宿主跑起来、接上云端模型路由、用合成网表跑通最小闭环（预检 0 error，模型算出的截止频率与手算一致）。可借鉴的模块列了 24 条移植清单，按优先级逐步搬进自己的 BLE 收发机 harness。方法论一句话：确定性环节全工具化，模型只编排，门禁机器可查。</p>
+<h2>接下来</h2>
+<p>工程日志按这个节奏走：里程碑即时发，小修复周更。欢迎在留言板拍砖，尤其是数字口径——发现没带积分带的抖动，算我输。</p>
+<p><em>English abstract: Engineering log — ADPLL behavioral modeling wrapped up in nine days (208 fs default / 112 fs best, 100 Hz–20 MHz, behavioral, not silicon); PLL survey database at 1,201 papers with strict reporting discipline; analog-agent-skills v0.2.0; two small repos hardened with tests; HarnessAMS studied and run locally with a cloud model router on synthetic netlists. Milestones get a post, small fixes get a weekly roundup.</em></p>
+</article><footer>静态镜像 · 原站 <a href='https://karing-node.duckdns.org:8443/'>IC 与 AI 笔记</a> · <a href='https://github.com/ai4icer'>GitHub</a></footer></body></html>
