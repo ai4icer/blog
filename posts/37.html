@@ -1,0 +1,48 @@
+<!DOCTYPE html><html lang='zh-CN'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>工程更新日志（二）：把 EDA Agent 实测蒸馏成证据门禁 — IC 与 AI 笔记（镜像）</title><style>
+*{box-sizing:border-box}body{font-family:-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;margin:0;background:#f4f6fb;color:#26304d;line-height:1.7}
+a{color:#d6336c;text-decoration:none}img{max-width:100%;height:auto}pre{background:#f4f4f4;padding:1em;overflow:auto;border-radius:10px}
+.wrap{max-width:1140px;margin:0 auto;padding:0 18px 40px}
+header.site{background:linear-gradient(135deg,#2b3a67,#7a4a8c 60%,#d6336c);color:#fff;padding:110px 18px 64px;text-align:center}
+.topbar{position:fixed;top:0;left:0;right:0;z-index:10;display:flex;justify-content:space-between;align-items:center;gap:14px;padding:12px 22px;background:linear-gradient(180deg,rgba(10,14,40,.55),transparent);backdrop-filter:blur(8px)}
+.topbar .logo{color:#fff;font-weight:800;font-size:1.15rem;white-space:nowrap}
+.topbar nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.topbar nav a{color:#fff;font-size:14px;font-weight:700;padding:7px 12px;border-radius:999px;white-space:nowrap}
+.topbar nav a:hover{background:linear-gradient(135deg,#ff7aa2,#ffb36b)}
+header.site h1{margin:0;font-size:2rem}header.site p{opacity:.9;margin:.5em 0 0}
+.meta{color:#7a86a8;font-size:.88em}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 6px}
+.chip{border:1px solid rgba(214,51,108,.45);background:rgba(214,51,108,.08);border-radius:999px;padding:5px 14px;font-size:13px;font-weight:700;cursor:pointer;color:inherit}
+.chip.on,.chip:hover{background:linear-gradient(135deg,#ff7aa2,#ffb36b);color:#fff}
+.rec{margin:20px 0}.rec .card{display:flex;flex-direction:column}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:22px}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.grid{grid-template-columns:1fr}}
+.card{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 8px 28px rgba(30,40,90,.13);transition:transform .3s,box-shadow .3s;display:flex;flex-direction:column}
+.card:hover{transform:translateY(-6px);box-shadow:0 18px 42px rgba(214,51,108,.22)}
+.cover{min-height:150px;display:flex;align-items:flex-end;padding:16px;position:relative}
+.rec .cover{min-height:220px}
+.cover .ico{position:absolute;top:14px;right:18px;font-size:2.2rem;opacity:.9}
+.cover h2,.cover h3{color:#fff;margin:0;font-size:1.12rem;line-height:1.45;text-shadow:0 2px 10px rgba(0,0,0,.35)}
+.rec .cover h2{font-size:1.55rem}
+.body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.summary{color:#4a5578;font-size:.94rem;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;margin:0}
+.badges{display:flex;flex-wrap:wrap;gap:6px}
+.badge{font-size:11.5px;font-weight:700;border-radius:999px;padding:2px 9px}
+.badge.cat{background:linear-gradient(135deg,#ff7aa2,#ffb36b);color:#fff}
+.badge.tag{background:rgba(77,182,255,.16);color:#2b7fb8}
+.readmore{margin-top:auto;align-self:flex-start;background:linear-gradient(to right,#FF5E3A,#FF2A68);color:#fff!important;padding:6px 18px;border-radius:999px;font-size:.9rem;font-weight:700}
+article.post{max-width:820px;margin:2em auto;padding:0 18px;font-family:Georgia,'Noto Serif SC',serif;line-height:1.9}
+footer{margin-top:3em;color:#8a94b5;font-size:.88em;text-align:center;padding:22px}
+@media(prefers-color-scheme:dark){body{background:#141826;color:#dde4ff}.card{background:#1e2438}.summary{color:#aeb9dd}pre{background:#222}}
+</style></head><body><article class='post'><p><a href='../index.html'>← 全部文章</a></p><h1>工程更新日志（二）：把 EDA Agent 实测蒸馏成证据门禁</h1><p class='meta'>2026-12-25 · <a href='https://karing-node.duckdns.org:8443/?p=37'>原文</a></p><p>这周做了一件小事：把一个面向 Cadence Virtuoso 的第三方 EDA Agent 服务（手册检索 + 函数探针 + 沙盒执行）从头到尾实测了一遍，然后把方法脱敏、整理、创新，发布到了开源仓库 <a href="https://github.com/ai4icer/analog-agent-skills">analog-agent-skills</a>。这篇记录实测发现了什么，以及为什么最后产出的不是一篇测评，而是一套可执行的验证门禁。</p>
+<h2>实测发现：探针有用，散文不可信</h2>
+<p>函数探针是全场最实用的功能：20 个函数逐个核查，19 个确认存在、1 个查无——查无的那个名字听起来完全合理，正是语言模型最容易编造的那种。探针能抓编造，这一条就值回票价。</p>
+<p>但同一套系统里，聊天回答引用了手册，却在「某函数是哪个版本引入的」上与探针结果矛盾；出处有时弱相关，甚至有一次探针把函数的来源手册标错。沙盒执行层反而最可靠：SKILL 求值、SVRF 校验、Calibre DRC/LVS 在内置测试版图上真跑，跑通就是跑通，违规数与预期一致。高级模型出处更多、结构更全、自纠错更强，代价是耗时为快速模型的 3–6 倍，版本论断依然需要交叉核验。另外，站点口径在一天之内多次变化——目录计数、模板集合、表单字段都动过——任何「这个工具怎么用」的快照都会过期。</p>
+<h2>蒸馏成框架：证据阶梯 L0–L4</h2>
+<p>核心结论一句话：<strong>Agent 的散文是论断，不是证据。</strong>发布内容把证据分成五级：L0 无出处散文、L1 弱相关或误标的引用、L2 打开核对过的手册摘录、L3 目标版本上的函数探针、L4 实际执行。规则随之而来：一般论断至少两个 L2 以上独立来源；版本与兼容性论断必须有探针或执行背书（版本问题是散文最先翻车的地方）；签核类论断（DRC/LVS 干净、规则 deck 合规）只认本地真实 deck 的执行，远程沙盒跑通只是彩排；涉密内容对公开分享链接和去向未声明的上传一律拦截——分享链接默认是公开链接，去向未声明就按已公开处理。</p>
+<p>配套的还有探针与沙盒协议（金标函数集审计、最小合成用例、长粘贴截断与禁用名的应对、黄金用例回归防过期）、治理与模型档经济（什么问题值得花高级模型额度、什么问题根本不该走聊天——存在性问探针、能不能跑问沙盒、数值行为问最小复现），以及 8 个强制锁版本、要出处、区分「手册已匹配」与「实际执行」的提问模板和一张 10 项回答评分表。</p>
+<h2>创新部分：把规则做成确定性 checker</h2>
+<p>这个仓库的定位一直是 deterministic checkers——不让散文数学蒙混过关。这次新增的 <code>verify_claims</code> 把证据规则做成了可执行门禁：论断以 JSON 形式提交（类型、涉密标记、来源阶梯），checker 输出 PASS / FAIL / BLOCK 与具体违规码。双源规则、版本论断须探针或执行、签核须本地执行、涉密拦截公开链接与未核实上传，全部机器判定，退出码可进 CI。新增 11 个测试，全仓 22/22 通过。另有一个 agent skill（<code>skills/virtuoso-verify/SKILL.md</code>），让 AI 助手在引用 EDA Agent 结论前先过这套流程。</p>
+<h2>链接</h2>
+<p>文档集：<a href="https://github.com/ai4icer/analog-agent-skills/tree/main/docs/virtuoso-agent-verification">docs/virtuoso-agent-verification</a>；checker：<code>python -m analog_agent_skills.verify_claims examples/claims_sample.json</code>。方法对任何同类服务或裸 LLM 都适用，不绑定具体站点。欢迎 issue 和 PR，尤其欢迎补充你自己的金标函数集与翻车案例。</p>
+</article><footer>静态镜像 · 原站 <a href='https://karing-node.duckdns.org:8443/'>IC 与 AI 笔记</a> · <a href='https://github.com/ai4icer'>GitHub</a></footer></body></html>
