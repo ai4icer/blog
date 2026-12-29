@@ -47,6 +47,12 @@ header.site{background:radial-gradient(900px 480px at 85% -10%,rgba(122,74,140,.
 .badge.tag{background:rgba(77,182,255,.16);color:#2b7fb8}
 .readmore{margin-top:auto;align-self:flex-start;background:linear-gradient(to right,#FF5E3A,#FF2A68);color:#fff!important;padding:6px 18px;border-radius:999px;font-size:.9rem;font-weight:700}
 article.post{max-width:820px;margin:2em auto;padding:0 18px;font-family:Georgia,'Noto Serif SC',serif;line-height:1.9}
+.simple{max-width:900px;margin:0 auto;padding:96px 18px 10px}
+.simple h1{font-family:Georgia,'Noto Serif SC',serif}
+.postlist{list-style:none;padding:0}.postlist li{background:#fff;border-radius:12px;padding:12px 16px;margin:10px 0;box-shadow:0 4px 16px rgba(30,40,90,.08)}
+.postlist .meta{margin-right:10px}
+.group{margin:26px 0}.group h2{margin-bottom:8px}
+.searchbox{width:100%;padding:13px 16px;border:1px solid #ccd4ee;border-radius:999px;font-size:1rem;margin:14px 0 6px;background:#fff;color:inherit}
 footer{margin-top:3em;color:#8a94b5;font-size:.88em;text-align:center;padding:22px}
 @media(prefers-color-scheme:dark){body{background:#141826;color:#dde4ff}.card{background:#1e2438}.summary{color:#aeb9dd}pre{background:#222}}
 </style></head><body><article class='post'><p><a href='../index.html'>← 全部文章</a></p><h1>工程更新日志（二）：把 EDA Agent 实测蒸馏成证据门禁</h1><p class='meta'>2026-12-25</p><p>这周做了一件小事：把一个面向 Cadence Virtuoso 的第三方 EDA Agent 服务（手册检索 + 函数探针 + 沙盒执行）从头到尾实测了一遍，然后把方法脱敏、整理、创新，发布到了开源仓库 <a href="https://github.com/ai4icer/analog-agent-skills">analog-agent-skills</a>。这篇记录实测发现了什么，以及为什么最后产出的不是一篇测评，而是一套可执行的验证门禁。</p>
@@ -60,4 +66,4 @@ footer{margin-top:3em;color:#8a94b5;font-size:.88em;text-align:center;padding:22
 <p>这个仓库的定位一直是 deterministic checkers——不让散文数学蒙混过关。这次新增的 <code>verify_claims</code> 把证据规则做成了可执行门禁：论断以 JSON 形式提交（类型、涉密标记、来源阶梯），checker 输出 PASS / FAIL / BLOCK 与具体违规码。双源规则、版本论断须探针或执行、签核须本地执行、涉密拦截公开链接与未核实上传，全部机器判定，退出码可进 CI。新增 11 个测试，全仓 22/22 通过。另有一个 agent skill（<code>skills/virtuoso-verify/SKILL.md</code>），让 AI 助手在引用 EDA Agent 结论前先过这套流程。</p>
 <h2>链接</h2>
 <p>文档集：<a href="https://github.com/ai4icer/analog-agent-skills/tree/main/docs/virtuoso-agent-verification">docs/virtuoso-agent-verification</a>；checker：<code>python -m analog_agent_skills.verify_claims examples/claims_sample.json</code>。方法对任何同类服务或裸 LLM 都适用，不绑定具体站点。欢迎 issue 和 PR，尤其欢迎补充你自己的金标函数集与翻车案例。</p>
-</article><footer>静态镜像 · IC 与 AI 笔记 · <a href='https://github.com/ai4icer'>GitHub</a></footer></body></html>
+</article><footer>静态镜像 · <a href='../index.html'>IC 与 AI 笔记</a> · <a href='../archive.html'>归档</a> · <a href='../search.html'>搜索</a> · <a href='https://github.com/ai4icer'>GitHub</a></footer></body></html>

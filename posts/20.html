@@ -47,6 +47,12 @@ header.site{background:radial-gradient(900px 480px at 85% -10%,rgba(122,74,140,.
 .badge.tag{background:rgba(77,182,255,.16);color:#2b7fb8}
 .readmore{margin-top:auto;align-self:flex-start;background:linear-gradient(to right,#FF5E3A,#FF2A68);color:#fff!important;padding:6px 18px;border-radius:999px;font-size:.9rem;font-weight:700}
 article.post{max-width:820px;margin:2em auto;padding:0 18px;font-family:Georgia,'Noto Serif SC',serif;line-height:1.9}
+.simple{max-width:900px;margin:0 auto;padding:96px 18px 10px}
+.simple h1{font-family:Georgia,'Noto Serif SC',serif}
+.postlist{list-style:none;padding:0}.postlist li{background:#fff;border-radius:12px;padding:12px 16px;margin:10px 0;box-shadow:0 4px 16px rgba(30,40,90,.08)}
+.postlist .meta{margin-right:10px}
+.group{margin:26px 0}.group h2{margin-bottom:8px}
+.searchbox{width:100%;padding:13px 16px;border:1px solid #ccd4ee;border-radius:999px;font-size:1rem;margin:14px 0 6px;background:#fff;color:inherit}
 footer{margin-top:3em;color:#8a94b5;font-size:.88em;text-align:center;padding:22px}
 @media(prefers-color-scheme:dark){body{background:#141826;color:#dde4ff}.card{background:#1e2438}.summary{color:#aeb9dd}pre{background:#222}}
 </style></head><body><article class='post'><p><a href='../index.html'>← 全部文章</a></p><h1>PLL 学习笔记（七）：分数杂散图谱——α、TDC 分辨率与 DSM 整形</h1><p class='meta'>2026-12-13</p><p>分数杂散是分数分频 PLL 的招牌麻烦。MIT 6.776 Lec21（Perrott）把分数 N 与杂散讲得很透，结合我 Day 2 的 TDC 扫描，画一张杂散图谱：杂散在哪里、多大、怎么治。</p>
@@ -58,4 +64,4 @@ footer{margin-top:3em;color:#8a94b5;font-size:.88em;text-align:center;padding:22
 <h2>与文献对照</h2>
 <p>ETH 数字 RF PLL 讲座强调分数杂散与带宽的耦合；Hershberg 分数采样 PLL（280fs）用 DTC 抵消+校准把杂散压到 −60dBc 以下。我的图谱是行为级估算，真实杂散还叠加 INL、耦合与电源调制，量级判断可用，绝对值要留裕量。</p>
 <p>文献：MIT OCW 6.776 Lec21（<a href="https://ocw.mit.edu/courses/6-776-high-speed-communication-circuits-spring-2005/resources/lec21/" rel="noopener" target="_blank">OCW</a>）；Hershberg et al. JSSC 2015 分数采样 PLL（<a href="https://www.benjamin.hershberg.com/wp-content/papercite-data/papers/2015-jssc-subsampling-pll.pdf" rel="noopener" target="_blank">作者版</a>）；TI AN-1879。</p>
-</article><footer>静态镜像 · IC 与 AI 笔记 · <a href='https://github.com/ai4icer'>GitHub</a></footer></body></html>
+</article><footer>静态镜像 · <a href='../index.html'>IC 与 AI 笔记</a> · <a href='../archive.html'>归档</a> · <a href='../search.html'>搜索</a> · <a href='https://github.com/ai4icer'>GitHub</a></footer></body></html>

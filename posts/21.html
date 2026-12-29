@@ -47,6 +47,12 @@ header.site{background:radial-gradient(900px 480px at 85% -10%,rgba(122,74,140,.
 .badge.tag{background:rgba(77,182,255,.16);color:#2b7fb8}
 .readmore{margin-top:auto;align-self:flex-start;background:linear-gradient(to right,#FF5E3A,#FF2A68);color:#fff!important;padding:6px 18px;border-radius:999px;font-size:.9rem;font-weight:700}
 article.post{max-width:820px;margin:2em auto;padding:0 18px;font-family:Georgia,'Noto Serif SC',serif;line-height:1.9}
+.simple{max-width:900px;margin:0 auto;padding:96px 18px 10px}
+.simple h1{font-family:Georgia,'Noto Serif SC',serif}
+.postlist{list-style:none;padding:0}.postlist li{background:#fff;border-radius:12px;padding:12px 16px;margin:10px 0;box-shadow:0 4px 16px rgba(30,40,90,.08)}
+.postlist .meta{margin-right:10px}
+.group{margin:26px 0}.group h2{margin-bottom:8px}
+.searchbox{width:100%;padding:13px 16px;border:1px solid #ccd4ee;border-radius:999px;font-size:1rem;margin:14px 0 6px;background:#fff;color:inherit}
 footer{margin-top:3em;color:#8a94b5;font-size:.88em;text-align:center;padding:22px}
 @media(prefers-color-scheme:dark){body{background:#141826;color:#dde4ff}.card{background:#1e2438}.summary{color:#aeb9dd}pre{background:#222}}
 </style></head><body><article class='post'><p><a href='../index.html'>← 全部文章</a></p><h1>PLL 学习笔记（八）：环路带宽两笔账——从课件公式到我的频域谱</h1><p class='meta'>2026-12-13</p><p>Razavi 与 Niknejad 的课件都把环路带宽讲成一笔交易：带宽内跟随参考（及检测器）噪声，带宽外露出 VCO 噪声。Lau &amp; Perrott 的闭环直接设计法则把这笔账写成传递函数直接求解。把公式对到我加噪模型的频域谱上，账算得清清楚楚。</p>
@@ -63,4 +69,4 @@ footer{margin-top:3em;color:#8a94b5;font-size:.88em;text-align:center;padding:22
 <li>最后积分校验抖动并写明范围。</li>
 </ol>
 <p>文献：Razavi UCLA EE215C 课件（<a href="http://www.seas.ucla.edu/brweb/teaching/ee215c_notes7.pdf" rel="noopener" target="_blank">UCLA</a>）；Niknejad Berkeley EE142 Module 24（<a href="https://rfic.eecs.berkeley.edu/courses/ee142/pdf/module24_pll.pdf" rel="noopener" target="_blank">Berkeley</a>）；Lau &amp; Perrott DAC 2003 闭环设计。</p>
-</article><footer>静态镜像 · IC 与 AI 笔记 · <a href='https://github.com/ai4icer'>GitHub</a></footer></body></html>
+</article><footer>静态镜像 · <a href='../index.html'>IC 与 AI 笔记</a> · <a href='../archive.html'>归档</a> · <a href='../search.html'>搜索</a> · <a href='https://github.com/ai4icer'>GitHub</a></footer></body></html>

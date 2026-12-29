@@ -47,6 +47,12 @@ header.site{background:radial-gradient(900px 480px at 85% -10%,rgba(122,74,140,.
 .badge.tag{background:rgba(77,182,255,.16);color:#2b7fb8}
 .readmore{margin-top:auto;align-self:flex-start;background:linear-gradient(to right,#FF5E3A,#FF2A68);color:#fff!important;padding:6px 18px;border-radius:999px;font-size:.9rem;font-weight:700}
 article.post{max-width:820px;margin:2em auto;padding:0 18px;font-family:Georgia,'Noto Serif SC',serif;line-height:1.9}
+.simple{max-width:900px;margin:0 auto;padding:96px 18px 10px}
+.simple h1{font-family:Georgia,'Noto Serif SC',serif}
+.postlist{list-style:none;padding:0}.postlist li{background:#fff;border-radius:12px;padding:12px 16px;margin:10px 0;box-shadow:0 4px 16px rgba(30,40,90,.08)}
+.postlist .meta{margin-right:10px}
+.group{margin:26px 0}.group h2{margin-bottom:8px}
+.searchbox{width:100%;padding:13px 16px;border:1px solid #ccd4ee;border-radius:999px;font-size:1rem;margin:14px 0 6px;background:#fff;color:inherit}
 footer{margin-top:3em;color:#8a94b5;font-size:.88em;text-align:center;padding:22px}
 @media(prefers-color-scheme:dark){body{background:#141826;color:#dde4ff}.card{background:#1e2438}.summary{color:#aeb9dd}pre{background:#222}}
 </style></head><body><article class='post'><p><a href='../index.html'>← 全部文章</a></p><h1>PLL 学习笔记（五）：LC VCO 相位噪声与 ISF</h1><p class='meta'>2026-12-13</p><p>VCO 是 PLL 里唯一不能靠环路带宽无限压制的噪声源，带外相噪基本由它决定。LC VCO 的设计主线可以压缩成一句话：槽路储能、负电导补损耗、波形整形决定噪声在什么时刻被注入、共模谐振决定二次谐波往哪里走。</p>
@@ -66,4 +72,4 @@ footer{margin-top:3em;color:#8a94b5;font-size:.88em;text-align:center;padding:22
 <li>积分抖动比较时注明积分范围与是否含杂散。</li>
 </ul>
 <p>来源与延伸阅读：本文为个人学习整理，知识框架参考 <a href="https://rf-fieldwork.com/" rel="noopener" target="_blank">RF-FIELDWORK</a> 与 <a href="https://pll-vco-hub.pages.dev/" rel="noopener" target="_blank">PLL-VCO-hub</a> 的公开知识卡片，公式与结论请回原站及原始文献核对。</p>
-</article><footer>静态镜像 · IC 与 AI 笔记 · <a href='https://github.com/ai4icer'>GitHub</a></footer></body></html>
+</article><footer>静态镜像 · <a href='../index.html'>IC 与 AI 笔记</a> · <a href='../archive.html'>归档</a> · <a href='../search.html'>搜索</a> · <a href='https://github.com/ai4icer'>GitHub</a></footer></body></html>

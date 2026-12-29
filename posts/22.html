@@ -47,6 +47,12 @@ header.site{background:radial-gradient(900px 480px at 85% -10%,rgba(122,74,140,.
 .badge.tag{background:rgba(77,182,255,.16);color:#2b7fb8}
 .readmore{margin-top:auto;align-self:flex-start;background:linear-gradient(to right,#FF5E3A,#FF2A68);color:#fff!important;padding:6px 18px;border-radius:999px;font-size:.9rem;font-weight:700}
 article.post{max-width:820px;margin:2em auto;padding:0 18px;font-family:Georgia,'Noto Serif SC',serif;line-height:1.9}
+.simple{max-width:900px;margin:0 auto;padding:96px 18px 10px}
+.simple h1{font-family:Georgia,'Noto Serif SC',serif}
+.postlist{list-style:none;padding:0}.postlist li{background:#fff;border-radius:12px;padding:12px 16px;margin:10px 0;box-shadow:0 4px 16px rgba(30,40,90,.08)}
+.postlist .meta{margin-right:10px}
+.group{margin:26px 0}.group h2{margin-bottom:8px}
+.searchbox{width:100%;padding:13px 16px;border:1px solid #ccd4ee;border-radius:999px;font-size:1rem;margin:14px 0 6px;background:#fff;color:inherit}
 footer{margin-top:3em;color:#8a94b5;font-size:.88em;text-align:center;padding:22px}
 @media(prefers-color-scheme:dark){body{background:#141826;color:#dde4ff}.card{background:#1e2438}.summary{color:#aeb9dd}pre{background:#222}}
 </style></head><body><article class='post'><p><a href='../index.html'>← 全部文章</a></p><h1>PLL 学习笔记（九）：TDC 死区与 BBPD limit cycle——318fs 残差案例</h1><p class='meta'>2026-12-13</p><p>线性模型预言总抖动约 93fs，加噪时域模型却给出残余相位误差 rms 318fs。差距不在算错，而在死区：这是 BBPD/TDC 非线性最经典的一课，Greenstreet 的数字 PLL 验证讲座与 3.6GHz BBPLL 系统模型论文都绕不开它。</p>
@@ -59,4 +65,4 @@ footer{margin-top:3em;color:#8a94b5;font-size:.88em;text-align:center;padding:22
 <h2>对我项目的修正</h2>
 <p>基线已固定（残差 323fs 重跑复现），Day 4 环路设计必须用等效增益而非标称增益，Day 6 用 DSM 抖动与 DTC 评估死区改善。线性 93fs 只作下限参考，不再当指标汇报。</p>
 <p>文献：Greenstreet《Verification of Analog/Mixed-Signal: Digital PLL》(Stanford FMCAD)；《System Level Model and Design of Digital Bang-Bang PLLs》3.6GHz 系统模型；Perrott 行为级仿真方法论。</p>
-</article><footer>静态镜像 · IC 与 AI 笔记 · <a href='https://github.com/ai4icer'>GitHub</a></footer></body></html>
+</article><footer>静态镜像 · <a href='../index.html'>IC 与 AI 笔记</a> · <a href='../archive.html'>归档</a> · <a href='../search.html'>搜索</a> · <a href='https://github.com/ai4icer'>GitHub</a></footer></body></html>
