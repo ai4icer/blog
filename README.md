@@ -1,8 +1,8 @@
 # IC 与 AI 笔记 — static mirror
 
-Auto-mirrored from the WordPress blog for fast access via GitHub Pages. Posts sync daily; original site remains the source of truth.
+Static mirror of the blog. Read at https://ai4icerblog.ai.studio/ . Posts sync daily.
 
-🏠 Homepage: https://ai4icerblog.ai.studio/
+🏠 Blog: https://ai4icerblog.ai.studio/
 
 ## Star History
 
