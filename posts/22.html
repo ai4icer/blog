@@ -52,8 +52,8 @@ footer{margin-top:3em;color:#8a94b5;font-size:.88em;text-align:center;padding:22
 </style></head><body><article class='post'><p><a href='../index.html'>← 全部文章</a></p><h1>PLL 学习笔记（九）：TDC 死区与 BBPD limit cycle——318fs 残差案例</h1><p class='meta'>2026-12-13</p><p>线性模型预言总抖动约 93fs，加噪时域模型却给出残余相位误差 rms 318fs。差距不在算错，而在死区：这是 BBPD/TDC 非线性最经典的一课，Greenstreet 的数字 PLL 验证讲座与 3.6GHz BBPLL 系统模型论文都绕不开它。</p>
 <h2>症状：输出九成是 0</h2>
 <p>注入 DCO 相位噪声 σ=0.15ps/周期、参考抖动 σ=0.05ps 后，TDC 输出 89% 为 0、±1 各约 5.5%，控制字标准差 1.24 码。输入抖动 σ&lt;0.5 LSB 时 TDC 等效增益塌陷（Day 2 扫描），环路在 bang-bang 边缘靠 limit cycle 维持锁定，残差由 DCO 步长与环路延迟决定，而不是线性噪声传递。</p>
-<figure><img decoding="async" alt="加噪模型控制字与残余误差" src="/wp-content/uploads/pll-notes/adpll_rnm_noisy.png" style="max-width:100%;border-radius:14px"><figcaption>图1 加噪模型：控制字抖动与残余相位误差（318fs）</figcaption></figure>
-<figure><img decoding="async" alt="TDC增益塌陷" src="/wp-content/uploads/pll-notes/day2_fig1_gain_collapse.png" style="max-width:100%;border-radius:14px"><figcaption>图2 TDC 等效增益随输入抖动的塌陷（Day 2 扫描）</figcaption></figure>
+<figure><img decoding="async" alt="加噪模型控制字与残余误差" src="../assets/uploads/pll-notes/adpll_rnm_noisy.png" style="max-width:100%;border-radius:14px"><figcaption>图1 加噪模型：控制字抖动与残余相位误差（318fs）</figcaption></figure>
+<figure><img decoding="async" alt="TDC增益塌陷" src="../assets/uploads/pll-notes/day2_fig1_gain_collapse.png" style="max-width:100%;border-radius:14px"><figcaption>图2 TDC 等效增益随输入抖动的塌陷（Day 2 扫描）</figcaption></figure>
 <h2>随机线性化怎么读</h2>
 <p>BBPD 等效增益与输入抖动成反比：抖动越大增益越小，环路自寻平衡。设计含义有三：其一，带宽随工作点漂移，预算要留增益变化裕量；其二，注入适度抖动（dither）可把增益拉回线性区；其三，多比特 TDC 或 DTC 辅助把检测器拉出死区，是先进架构转向 DTC+BBPD+校准的根本原因。</p>
 <h2>对我项目的修正</h2>

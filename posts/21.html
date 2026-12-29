@@ -52,7 +52,7 @@ footer{margin-top:3em;color:#8a94b5;font-size:.88em;text-align:center;padding:22
 </style></head><body><article class='post'><p><a href='../index.html'>← 全部文章</a></p><h1>PLL 学习笔记（八）：环路带宽两笔账——从课件公式到我的频域谱</h1><p class='meta'>2026-12-13</p><p>Razavi 与 Niknejad 的课件都把环路带宽讲成一笔交易：带宽内跟随参考（及检测器）噪声，带宽外露出 VCO 噪声。Lau &amp; Perrott 的闭环直接设计法则把这笔账写成传递函数直接求解。把公式对到我加噪模型的频域谱上，账算得清清楚楚。</p>
 <h2>账本一：带内谁说了算</h2>
 <p>锁定残余谱在 1kHz 处 −123.5dBc/Hz，相对 DCO 开环 −35.2 抑制约 88dB；10k–300kHz 约 −115，比 TDC 地板 −119.7 高约 5dB——死区让 TDC 等效增益塌陷，带内没有贴到理论地板。这正是课件里检测器增益进入环路增益的后果：增益不准，带宽和带内噪声一起偏。</p>
-<figure><img decoding="async" alt="锁定残余相位噪声谱" src="/wp-content/uploads/pll-notes/adpll_pn_spectrum.png" style="max-width:100%;border-radius:14px"><figcaption>图1 锁定残余 Welch 谱 vs DCO 开环 Leeson 谱（加噪模型）</figcaption></figure>
+<figure><img decoding="async" alt="锁定残余相位噪声谱" src="../assets/uploads/pll-notes/adpll_pn_spectrum.png" style="max-width:100%;border-radius:14px"><figcaption>图1 锁定残余 Welch 谱 vs DCO 开环 Leeson 谱（加噪模型）</figcaption></figure>
 <h2>账本二：带外与峰化</h2>
 <p>1MHz 处 −107.4 的隆起含模型简化（白噪声注入谱形≠Leeson），不能当真实 DCO 谱读；10MHz 回落到 −125.5。课件提醒的峰化（相位裕量不足时带宽附近隆起）在真实二型环路里必须计入预算，我的砖墙近似把这笔账漏了，Day 5 噪声传递要补上。</p>
 <h2>设计顺序</h2>

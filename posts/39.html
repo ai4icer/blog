@@ -1,0 +1,73 @@
+<!DOCTYPE html><html lang='zh-CN'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>你的 PLL 到底排第几？先别跟 1,205 篇论文硬比 — IC 与 AI 笔记（镜像）</title><style>
+*{box-sizing:border-box}body{font-family:-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;margin:0;background:#f4f6fb;color:#26304d;line-height:1.7}
+a{color:#d6336c;text-decoration:none}img{max-width:100%;height:auto}pre{background:#f4f4f4;padding:1em;overflow:auto;border-radius:10px}
+.wrap{max-width:1140px;margin:0 auto;padding:0 18px 40px}
+header.site{background:radial-gradient(900px 480px at 85% -10%,rgba(122,74,140,.55),transparent 60%),radial-gradient(700px 420px at 8% 110%,rgba(214,51,108,.28),transparent 60%),linear-gradient(160deg,#070b1e,#0d1430 55%,#131a3d);color:#fff;padding:118px 18px 58px;overflow:hidden}
+.hero{max-width:1140px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:34px;align-items:center}
+@media(max-width:820px){.hero{grid-template-columns:1fr}.hero-canvas-wrap{min-height:220px}}
+.hero-eyebrow{letter-spacing:.32em;font-size:12px;font-weight:700;color:#ffb36b;text-transform:uppercase;margin:0 0 14px}
+.hero h1{font-family:Georgia,'Noto Serif SC','Songti SC',serif;font-size:clamp(2.3rem,5.4vw,3.7rem);line-height:1.16;margin:0;font-weight:700}
+.hero h1 .en{display:block;font-size:.52em;font-style:italic;font-weight:600;background:linear-gradient(90deg,#ff7aa2,#ffb36b 55%,#7ee0d2);-webkit-background-clip:text;background-clip:text;color:transparent;margin-top:.35em}
+.hero-sub{color:#c3cbec;max-width:34em;margin:18px 0 8px}
+.hero-stats{display:flex;align-items:flex-end;gap:16px;margin:22px 0 26px}
+.hero-num{font-family:Georgia,'Noto Serif SC',serif;font-size:clamp(3.4rem,8vw,5.4rem);line-height:.95;font-weight:700;color:#fff;font-variant-numeric:tabular-nums}
+.hero-num-label{color:#ffb36b;font-weight:700;padding-bottom:10px;line-height:1.45}
+.hero-num-label small{display:block;color:#93a0c9;font-weight:400}
+.hero-cta{display:inline-block;background:linear-gradient(90deg,#ff5e3a,#ff2a68);color:#fff!important;font-weight:800;padding:13px 34px;border-radius:999px;box-shadow:0 12px 32px rgba(255,42,104,.38);transition:transform .25s,box-shadow .25s}
+.hero-cta:hover{transform:translateY(-2px);box-shadow:0 18px 40px rgba(255,42,104,.48)}
+.hero-canvas-wrap{position:relative;min-height:340px;border:1px solid rgba(147,160,201,.22);border-radius:20px;background:rgba(10,15,38,.45)}
+.hero-canvas-wrap canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.star-history{text-align:center;margin-top:40px}
+.star-history img{max-width:min(560px,100%);border-radius:12px}
+.topbar{position:fixed;top:0;left:0;right:0;z-index:10;display:flex;justify-content:space-between;align-items:center;gap:14px;padding:12px 22px;background:linear-gradient(180deg,rgba(10,14,40,.55),transparent);backdrop-filter:blur(8px)}
+.topbar .logo{color:#fff;font-weight:800;font-size:1.15rem;white-space:nowrap}
+.topbar nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.topbar nav a{color:#fff;font-size:14px;font-weight:700;padding:7px 12px;border-radius:999px;white-space:nowrap}
+.topbar nav a:hover{background:linear-gradient(135deg,#ff7aa2,#ffb36b)}
+.meta{color:#7a86a8;font-size:.88em}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 6px}
+.chip{border:1px solid rgba(214,51,108,.45);background:rgba(214,51,108,.08);border-radius:999px;padding:5px 14px;font-size:13px;font-weight:700;cursor:pointer;color:inherit}
+.chip.on,.chip:hover{background:linear-gradient(135deg,#ff7aa2,#ffb36b);color:#fff}
+.rec{margin:20px 0}.rec .card{display:flex;flex-direction:column}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:22px}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.grid{grid-template-columns:1fr}}
+.card{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 8px 28px rgba(30,40,90,.13);transition:transform .3s,box-shadow .3s;display:flex;flex-direction:column}
+.card:hover{transform:translateY(-6px);box-shadow:0 18px 42px rgba(214,51,108,.22)}
+.cover{min-height:150px;display:flex;align-items:flex-end;padding:16px;position:relative}
+.rec .cover{min-height:220px}
+.cover .ico{position:absolute;top:14px;right:18px;font-size:2.2rem;opacity:.9}
+.cover h2,.cover h3{color:#fff;margin:0;font-size:1.12rem;line-height:1.45;text-shadow:0 2px 10px rgba(0,0,0,.35)}
+.rec .cover h2{font-size:1.55rem}
+.body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.summary{color:#4a5578;font-size:.94rem;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;margin:0}
+.badges{display:flex;flex-wrap:wrap;gap:6px}
+.badge{font-size:11.5px;font-weight:700;border-radius:999px;padding:2px 9px}
+.badge.cat{background:linear-gradient(135deg,#ff7aa2,#ffb36b);color:#fff}
+.badge.tag{background:rgba(77,182,255,.16);color:#2b7fb8}
+.readmore{margin-top:auto;align-self:flex-start;background:linear-gradient(to right,#FF5E3A,#FF2A68);color:#fff!important;padding:6px 18px;border-radius:999px;font-size:.9rem;font-weight:700}
+article.post{max-width:820px;margin:2em auto;padding:0 18px;font-family:Georgia,'Noto Serif SC',serif;line-height:1.9}
+footer{margin-top:3em;color:#8a94b5;font-size:.88em;text-align:center;padding:22px}
+@media(prefers-color-scheme:dark){body{background:#141826;color:#dde4ff}.card{background:#1e2438}.summary{color:#aeb9dd}pre{background:#222}}
+</style></head><body><article class='post'><p><a href='../index.html'>← 全部文章</a></p><h1>你的 PLL 到底排第几？先别跟 1,205 篇论文硬比</h1><p class='meta'>2026-12-29</p><p>写 PLL 论文时有个老问题：对比表里该放谁？把自己的设计往一千多篇文献的散点图里一扔，百分位再好看也没意义——环形振荡器和 LC 振荡器之间隔着 15–20 dB 的 FoM 差距，整数 N 和分数 N 差 5–10 dB，CDR 和频率合成器的优化目标根本不是一回事，60 GHz 的设计跟 2.4 GHz 的 BLE 设计更没法直接比。</p>
+<p>所以我给开源的 PLL 调研数据库（<a href="https://github.com/ai4icer/phase-locked-loop-survey">phase-locked-loop-survey</a>，1,205 颗流片 PLL + 90 个 VCO，2003–2026，ISSCC/JSSC/VLSI 等 13 个会议期刊，抖动-功耗 FoM 统一重算，每周增补）加了一个对标工具，思路是<strong>先选可比文献，再谈排名</strong>。在线试用：<a href="https://ai4icer.github.io/phase-locked-loop-survey/zh/#compare">PLL Atlas 对标工具</a>。</p>
+<h2>怎么选可比集</h2>
+<p>你输入自己的架构描述和指标——架构族、LC/环形、整数/分数 N、频段、工艺、参考频率、应用、功耗、抖动，杂散/面积/调谐范围可选；架构描述里写「分数 N 亚采样、LC、DTC」这类关键词会自动填好对应字段。工具给库里每一篇文献打可比性分：</p>
+<ul>
+<li><strong>振荡器类型与整数/分数 N 权重最高</strong>，因为这两项的物理 FoM 差距最大；</li>
+<li>其次是架构族与技术标签（混合架构靠多标签匹配，不被单一分类坑）、频段、<strong>倍频比 N</strong>（250 MHz 参考和 20 MHz 晶振不是一回事）、工艺、调谐范围、应用（CDR/无线收发/合成器不混比）、杂散可得性与新近度；</li>
+<li>没报告的字段给<strong>中性分</strong>，不惩罚老论文，也不奖励报告不全的设计。</li>
+</ul>
+<p>评分够高的组成你的可比集（阈值逐步放宽到至少 30 颗，上限取最可比的 120 颗）。然后工具告诉你：你在可比集里排第几、优于百分之多少（同时给同架构族、全库两档对照）；距集内中位数和前沿各多少 dB；功耗或抖动降到多少能进前四分位。</p>
+<h2>推荐跟谁比</h2>
+<p>推荐文献分三组：<strong>最可比</strong>的 8 篇、<strong>必须打败的前沿</strong> 5 篇、<strong>性能最近邻</strong> 5 篇，每篇带「为何可比」标签（同亚采样 · 分数 N · 2.3 GHz · 40 nm……）。还有一栏防挑数据审计：不在集内的最佳论文是哪几篇、为什么被排除（振荡器不同、整数 N、频段不同……）——审稿人问「为什么不跟某某比」时有现成答案。</p>
+<h2>直接导出进论文</h2>
+<p>最后导出的是能直接用的东西：IEEE 单栏（88 mm）/双栏（181 mm）的 SVG/PNG 对比图（功耗-抖动、杂散-FoM、FoM-年份三选，颜色+标记形状双编码，红星是你的设计）、写明筛选标准与口径的建议图注、LaTeX 对比表、BibTeX、可比集 CSV 和分享链接。全部在浏览器本地计算，你的设计数据不会上传。</p>
+<figure>
+<img decoding="async" alt="BLE 示例设计与 120 篇可比文献的功耗-抖动对比图" src="https://cdn.jsdelivr.net/gh/ai4icer/phase-locked-loop-survey@6053ab5/figures/benchmark_ble_example.svg" style="max-width:100%;height:auto"><figcaption>示例：2.4 GHz 分数 N 亚采样 LC 设计（1.2 mW / 180 fs，红星）与 120 篇可比文献（彩色标记），灰点为全库。FoM<sub>JP</sub> = −254.1 dB，优于可比集 95%，排名 7/120；它在全库的百分位是 90%——两个数字讲的是完全不同的故事。</figcaption></figure>
+<h2>口径写在明处</h2>
+<p>百分位只算有功耗+抖动报告的设计，缺失标 NR 绝不插补，纯仿真条目排除；各论文抖动积分带宽不一致且仅约 5% 有标注，所以 FoM 是扩散指标、不是严格排名，宣称胜出前要核对前沿论文的积分带；杂散值取决于分数信道与偏移（近整数边界最差值与带中值可差 20 dB 以上）；宽调谐范围会劣化 tank Q，窄带设计在 FoM 上占便宜；功耗/面积边界（缓冲、LDO、校准、电感禁布区）各论文不一。这些都写在工具的结果页里，不藏着。</p>
+<p>数据 CC-BY 4.0（ETH-EECIS 子集 MIT，Davami &amp; Jang，请同时引用其调研），代码 MIT。数据纠错和 issue 尤其欢迎。</p>
+<p>试用：<a href="https://ai4icer.github.io/phase-locked-loop-survey/zh/#compare">ai4icer.github.io/phase-locked-loop-survey/zh/#compare</a><br />
+开源：<a href="https://github.com/ai4icer/phase-locked-loop-survey">github.com/ai4icer/phase-locked-loop-survey</a></p>
+</article><footer>静态镜像 · IC 与 AI 笔记 · <a href='https://github.com/ai4icer'>GitHub</a></footer></body></html>
