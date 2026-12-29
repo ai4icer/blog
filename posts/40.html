@@ -1,0 +1,89 @@
+<!DOCTYPE html><html lang='zh-CN'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>LLM 从零写 EDA 工具打赢商业流？我把代码和产物都验了一遍 — IC 与 AI 笔记（镜像）</title><style>
+*{box-sizing:border-box}body{font-family:-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;margin:0;background:#f4f6fb;color:#26304d;line-height:1.7}
+a{color:#d6336c;text-decoration:none}img{max-width:100%;height:auto}pre{background:#f4f4f4;padding:1em;overflow:auto;border-radius:10px}
+.wrap{max-width:1140px;margin:0 auto;padding:0 18px 40px}
+header.site{background:radial-gradient(900px 480px at 85% -10%,rgba(122,74,140,.55),transparent 60%),radial-gradient(700px 420px at 8% 110%,rgba(214,51,108,.28),transparent 60%),linear-gradient(160deg,#070b1e,#0d1430 55%,#131a3d);color:#fff;padding:118px 18px 58px;overflow:hidden}
+.hero{max-width:1140px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:34px;align-items:center}
+@media(max-width:820px){.hero{grid-template-columns:1fr}.hero-canvas-wrap{min-height:220px}}
+.hero-eyebrow{letter-spacing:.32em;font-size:12px;font-weight:700;color:#ffb36b;text-transform:uppercase;margin:0 0 14px}
+.hero h1{font-family:Georgia,'Noto Serif SC','Songti SC',serif;font-size:clamp(2.3rem,5.4vw,3.7rem);line-height:1.16;margin:0;font-weight:700}
+.hero h1 .en{display:block;font-size:.52em;font-style:italic;font-weight:600;background:linear-gradient(90deg,#ff7aa2,#ffb36b 55%,#7ee0d2);-webkit-background-clip:text;background-clip:text;color:transparent;margin-top:.35em}
+.hero-sub{color:#c3cbec;max-width:34em;margin:18px 0 8px}
+.hero-stats{display:flex;align-items:flex-end;gap:16px;margin:22px 0 26px}
+.hero-num{font-family:Georgia,'Noto Serif SC',serif;font-size:clamp(3.4rem,8vw,5.4rem);line-height:.95;font-weight:700;color:#fff;font-variant-numeric:tabular-nums}
+.hero-num-label{color:#ffb36b;font-weight:700;padding-bottom:10px;line-height:1.45}
+.hero-num-label small{display:block;color:#93a0c9;font-weight:400}
+.hero-cta{display:inline-block;background:linear-gradient(90deg,#ff5e3a,#ff2a68);color:#fff!important;font-weight:800;padding:13px 34px;border-radius:999px;box-shadow:0 12px 32px rgba(255,42,104,.38);transition:transform .25s,box-shadow .25s}
+.hero-cta:hover{transform:translateY(-2px);box-shadow:0 18px 40px rgba(255,42,104,.48)}
+.hero-canvas-wrap{position:relative;min-height:340px;border:1px solid rgba(147,160,201,.22);border-radius:20px;background:rgba(10,15,38,.45)}
+.hero-canvas-wrap canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.star-history{text-align:center;margin-top:40px}
+.star-history img{max-width:min(560px,100%);border-radius:12px}
+.topbar{position:fixed;top:0;left:0;right:0;z-index:10;display:flex;justify-content:space-between;align-items:center;gap:14px;padding:12px 22px;background:linear-gradient(180deg,rgba(10,14,40,.55),transparent);backdrop-filter:blur(8px)}
+.topbar .logo{color:#fff;font-weight:800;font-size:1.15rem;white-space:nowrap}
+.topbar nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.topbar nav a{color:#fff;font-size:14px;font-weight:700;padding:7px 12px;border-radius:999px;white-space:nowrap}
+.topbar nav a:hover{background:linear-gradient(135deg,#ff7aa2,#ffb36b)}
+.meta{color:#7a86a8;font-size:.88em}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 6px}
+.chip{border:1px solid rgba(214,51,108,.45);background:rgba(214,51,108,.08);border-radius:999px;padding:5px 14px;font-size:13px;font-weight:700;cursor:pointer;color:inherit}
+.chip.on,.chip:hover{background:linear-gradient(135deg,#ff7aa2,#ffb36b);color:#fff}
+.rec{margin:20px 0}.rec .card{display:flex;flex-direction:column}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:22px}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.grid{grid-template-columns:1fr}}
+.card{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 8px 28px rgba(30,40,90,.13);transition:transform .3s,box-shadow .3s;display:flex;flex-direction:column}
+.card:hover{transform:translateY(-6px);box-shadow:0 18px 42px rgba(214,51,108,.22)}
+.cover{min-height:150px;display:flex;align-items:flex-end;padding:16px;position:relative}
+.rec .cover{min-height:220px}
+.cover .ico{position:absolute;top:14px;right:18px;font-size:2.2rem;opacity:.9}
+.cover h2,.cover h3{color:#fff;margin:0;font-size:1.12rem;line-height:1.45;text-shadow:0 2px 10px rgba(0,0,0,.35)}
+.rec .cover h2{font-size:1.55rem}
+.body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.summary{color:#4a5578;font-size:.94rem;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;margin:0}
+.badges{display:flex;flex-wrap:wrap;gap:6px}
+.badge{font-size:11.5px;font-weight:700;border-radius:999px;padding:2px 9px}
+.badge.cat{background:linear-gradient(135deg,#ff7aa2,#ffb36b);color:#fff}
+.badge.tag{background:rgba(77,182,255,.16);color:#2b7fb8}
+.readmore{margin-top:auto;align-self:flex-start;background:linear-gradient(to right,#FF5E3A,#FF2A68);color:#fff!important;padding:6px 18px;border-radius:999px;font-size:.9rem;font-weight:700}
+article.post{max-width:820px;margin:2em auto;padding:0 18px;font-family:Georgia,'Noto Serif SC',serif;line-height:1.9}
+.simple{max-width:900px;margin:0 auto;padding:96px 18px 10px}
+.simple h1{font-family:Georgia,'Noto Serif SC',serif}
+.postlist{list-style:none;padding:0}.postlist li{background:#fff;border-radius:12px;padding:12px 16px;margin:10px 0;box-shadow:0 4px 16px rgba(30,40,90,.08)}
+.postlist .meta{margin-right:10px}
+.group{margin:26px 0}.group h2{margin-bottom:8px}
+.searchbox{width:100%;padding:13px 16px;border:1px solid #ccd4ee;border-radius:999px;font-size:1rem;margin:14px 0 6px;background:#fff;color:inherit}
+footer{margin-top:3em;color:#8a94b5;font-size:.88em;text-align:center;padding:22px}
+@media(prefers-color-scheme:dark){body{background:#141826;color:#dde4ff}.card{background:#1e2438}.summary{color:#aeb9dd}pre{background:#222}}
+</style></head><body><article class='post'><p><a href='../index.html'>← 全部文章</a></p><h1>LLM 从零写 EDA 工具打赢商业流？我把代码和产物都验了一遍</h1><p class='meta'>2026-12-29</p><p>「LLM 从零写 EDA 工具，打赢商业流」——南京大学 LAMDA 与华为诺亚方舟的这篇论文（<a href="https://arxiv.org/abs/2612.35488">arXiv:2612.35488</a>）标题很猛，代码和产物也都开源了（<a href="https://github.com/lamda-bbo/Agentic-EDA">lamda-bbo/Agentic-EDA</a>，MIT）。标题越猛越要拆开看：我把论文、仓库和发布产物逐项验了一遍，还在本地真跑了他们演化出的求解器。结论先行：<strong>这不是软文式吹牛，真新意很硬；但「打赢商业流」这句话的适用边界，比标题窄得多。</strong></p>
+<h2>先说边界：它到底从哪一步开始「从零」</h2>
+<p>不是 RTL 到 GDS。输入是 Yosys 综合好的门级网表、给定的初始 floorplan DEF、LEF/Liberty 库、SDC 约束和 PDN 规格；agent 从零写的是物理设计工具本身——placement、CTS、routing、时序优化与 ECO。综合和初始 floorplan 不在它手里。</p>
+<ul>
+<li><strong>规模中小</strong>：7 个 RISC-V 设计 × Nangate45/ASAP7 共 14 组，24k–163k cells、10–136 个 macro，TT 单 corner，PDK 是预测性的公开库，不是量产工艺。</li>
+<li><strong>时间预算不小</strong>：45nm 每设计 24 小时、7nm 每设计 8 小时让 agent 针对单个设计迭代开发工具，预算结束后还有一个单独的 DRV closure 阶段消除 max_cap/max_tran 违规。商业流通常不会为每个设计花一整天做这种过拟合式开发。</li>
+<li><strong>商业基线未具名</strong>：只说是「领先商业流」+ high-effort 设置，配置脚本不公开，也没有重复种子。这一条是全篇证据链最弱的地方——你没法核对它到底跟谁比、比的配置有多认真。</li>
+</ul>
+<p>在这个边界内，数字是：14/14 零 DRC、零 DRV、Double CEC 通过，五项 PPA 全胜 OpenROAD 与商业基线，setup 时序闭合 12/14（商业 10/14，OpenROAD 1/14）。但把平均值摊开看，功耗优势其实很小——45nm 平均 297.3 vs 300.1 mW（<strong>−0.9%</strong>），7nm 80.8 vs 81.3 mW（<strong>−0.6%</strong>）；真正的大头在 WNS（45nm +0.310 vs −0.077 ns，7nm +0.787 vs −0.009 ns）和 routed wirelength（−4.4% / −8.9%）。读这类论文，平均值的构成比「全胜」两个字重要。</p>
+<h2>真新意：裁判闭环造工具，强模型造 scaffold</h2>
+<p>方法上它和此前 AI-for-EDA 的区别很清楚：不是调参数、不是写脚本、不是改 OpenROAD 源码。GPT-6.3-Astra + Codex 在 4CPU/16GiB 的隔离容器里写 C++ 工具，商业工具只在容器外当裁判，回 PPA 指标和违规报告，agent 迭代改算法。整个流程在一个代码库里，路由拥塞和后布线寄生可以直接反哺 placement 和逻辑重综合——这种跨阶段共优化，恰恰是商业流分阶段工具链的结构性短板，消融实验也支持这一点。</p>
+<p>我认为全篇最有迁移价值的是后半段：agent 在 5 个设计上顺序演化出共享 scaffold——求解器代码 v1→v5（5,016→12,610 行 C++）加一份 9.3KB 的工程手册 SKILL.md。held-out 设计 ariane136 上 71.9 分钟胜商业基线（1.81×），swerv_wrapper 154.4 分钟（0.65×，比商业慢，老实报）。然后把 scaffold 交给五个开源权重模型：<strong>从零开发时它们 0/10 全部失败（111 次提交无一合法版图）；给 v5 + SKILL 后，ariane136 上五个模型全部零 DRC，4/5 的 setup 胜商业基线。</strong>「强模型造轮子、弱模型用轮子」第一次在 EDA 里被量化证实——但要标注：弱模型复用的完整成功只在一个 held-out 设计上验证过，跨设计泛化还没测，这是这条结论的脆弱处。</p>
+<p>另外两组实验：一是 ISPD 2026 竞赛，8 小时开发的单体 timing optimizer 在 12/12 个 benchmark 上胜人类冠军（1,558.95 vs 1,438.06），且 51.8% 的优势来自隐藏集——这是全篇最硬的外部验证，因为裁判和题目都不在作者手里。二是 face-to-face 3D 堆叠，8/8 过 14 项检查、单 die 面积 −40%（但总硅面积 +20%），7/8 setup 未闭合，作者自己承认 from-scratch 不如 tool-assisted。这种自曝短板反而增加了可信度。</p>
+<h2>我本地实测了什么</h2>
+<p>仓库 235 个文件、约 39MB。我浅克隆后跑了三件事：</p>
+<ul>
+<li><strong>测试与复算</strong>：13 个单元测试全过（1.25s）；<code>reproduce_tables.py</code> 从 results JSON 复算的表格与论文一致；static audit 通过——solver/v5 里没有 benchmark 设计名、也没有外部 EDA 工具的字面量，至少「偷偷调用现成引擎」和「按设计名硬编码」这两条在发布代码里查不到。</li>
+<li><strong>真跑求解器</strong>：用仓库自带的 NG45 smoke（Open3DBench 平台文件，16 个文件 SHA256 全验）跑 solver/v5。bank4 用时 98.8s，318 nets、open 0、逻辑检查 0/456 differing（2,048 个随机向量）；bank19 用时 236.3s，26,735 nets、open 0、NETS 总长 901,318.57um / 130,626 vias、逻辑 0/9,301。两组都与上游参考表一致。</li>
+</ul>
+<p>口径要说清：本地检查是 placement 合法性、连通几何和随机向量等价，<strong>不是商业 signoff 的 DRC/STA</strong>。它证明的是「发布的 v5 在公开输入上确实能跑出自洽版图」，不证明论文的 PPA 数字——那需要商业裁判，我没有，也不该假装有。</p>
+<h2>开源范围：产物可验，过程不可复现</h2>
+<p>发布包含 solver/v5（135 文件）、SKILL.md、ISPD optimizer、14 个 final DEF/V（Release v1.0.0，218.5MB，压缩与解压双份 SHA256 清单）、results JSON 和 SignoffBackend 裁判接口。不包含：商业脚本与日志、agent 轨迹、v1–v4 中间版、主实验的单芯片 workspace、3D 版图、PDK。所以外部人能验 2D final 版图、能跑 v5、能复算表格，但<strong>不能复现「从零演化」这个过程，也不能核商业基线配置，3D 版图则根本没发布、无从验起</strong>。证据强度我给「中等偏强」：2D 产物链完整，过程黑盒。</p>
+<p>还有个实操边界：v5 写死了 NG45 10 金属、单时钟、单高行、固定 IO、M3 SRAM 侧边 pin、M4 电源条等假设。v5 零样本跑 held-out 的 ariane136 仍有 170 个 DRC、swerv_wrapper 26,682 个——它不是开箱通用工具，需要 agent 适配。搬到多时钟、多电压、不同金属栈的真实 SoC 是重构，不是调参；模拟/RF 版图的匹配、相噪寄生、EM/IR 更不在它的世界里。</p>
+<h2>对 IC agent skill 的启示</h2>
+<p>我从这篇里拿走两样东西。第一是 <strong>SKILL 的形态</strong>：那份 9.3KB 手册不是知识综述，而是时间盒故障分支手册——0–35 分钟先跑通并提交、35–200 分钟按「路由崩 / DRC 尾巴 / 时序 / 功耗」四分支排错、200 分钟冻结留 40 分钟收尾，还附 invariants 清单和「六种输法」。弱模型缺的不是知识，是这种带判据的排错路径。第二是<strong>裁判接口</strong>：检查工具只回结构化指标和 Top 违规，模型改不了基准、也看不到裁判内部——防幻觉、防作弊、还省上下文。</p>
+<p>我把这两条蒸馏成了自己开源 skill 库里的新 skill <a href="https://github.com/ai4icer/ic-agent-skills">agentic-eda-scaffold</a>（在 ic-agent-skills 仓库内）：确定性小引擎 + 时间盒故障分支手册 + 裁判闭环，适用边界和证据门禁都写在里面。欢迎 issue 拍砖。</p>
+<p>最后一句判断：这篇的意义不在「商业 EDA 要被取代了」——在中小规模、单 corner、每设计一天预算的边界内它赢了，边界外没测。意义在于它证明了 agent 能把「造工具」本身变成可积累、可迁移的资产。EDA 工程师的工作重心，正在从操作工具往设计裁判和 scaffold 上移。</p>
+<p>论文：<a href="https://arxiv.org/abs/2612.35488">arxiv.org/abs/2612.35488</a><br />
+上游代码：<a href="https://github.com/lamda-bbo/Agentic-EDA">github.com/lamda-bbo/Agentic-EDA</a><br />
+我的 skill 库：<a href="https://github.com/ai4icer/ic-agent-skills">github.com/ai4icer/ic-agent-skills</a><br />
+博客：<a href="https://ai4icerblog.ai.studio/">ai4icerblog.ai.studio</a></p>
+</article><footer>静态镜像 · <a href='../index.html'>IC 与 AI 笔记</a> · <a href='../archive.html'>归档</a> · <a href='../search.html'>搜索</a> · <a href='https://github.com/ai4icer'>GitHub</a></footer></body></html>
