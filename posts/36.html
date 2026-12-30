@@ -61,9 +61,9 @@ footer{margin-top:3em;color:#8a94b5;font-size:.88em;text-align:center;padding:22
 <h2>PLL 调研数据库：1,201 篇</h2>
 <p><a href="https://github.com/ai4icer/phase-locked-loop-survey">phase-locked-loop-survey</a> 把二十年硅基 PLL 文献整理成可复现的数据库，本周增补后共 1,201 篇（2023 年以来 158 篇）。口径不变：抖动必须带积分带、FoM 统一定义重算、缺失写 NR 绝不插值、杂散报告率单列。数据库合并了 ETH-EECIS 的公开数据（229 条），按要求署名 Davami &amp; Jang。本周增补里最值得看的是 55 nm 的 CS-Fusion（PFD-CP 与采样 PLL 合进单环），正好落在成熟 RF CMOS 节点档，后续会深挖。</p>
 <h2>analog-agent-skills v0.2.0</h2>
-<p><a href="https://github.com/ai4icer/analog-agent-skills">analog-agent-skills</a> 发布 v0.2.0：把模拟/PLL 设计里可复用的 agent 工作流（检查器、 worked examples、文献库方法论的脱敏版）整理成技能包。数字锚定 ADPLL 建模仓库，并标注行为级、非硅实测。思路是确定性环节工具化、模型只做编排，官方 checker 独立 replay 通过才算数——这套纪律来自一次对照实验：冻结拓扑的局部搜索输给了随机搜索加快速升级换拓扑，路由机制本身才是赢家，结论已经写成机器可查的门禁。</p>
+<p><a href="https://github.com/ai4icer/analog-checker-mcp">analog-agent-skills</a> 发布 v0.2.0：把模拟/PLL 设计里可复用的 agent 工作流（检查器、 worked examples、文献库方法论的脱敏版）整理成技能包。数字锚定 ADPLL 建模仓库，并标注行为级、非硅实测。思路是确定性环节工具化、模型只做编排，官方 checker 独立 replay 通过才算数——这套纪律来自一次对照实验：冻结拓扑的局部搜索输给了随机搜索加快速升级换拓扑，路由机制本身才是赢家，结论已经写成机器可查的门禁。</p>
 <h2>两个小仓库的今日修复</h2>
-<p><a href="https://github.com/ai4icer/deepseek-search-skill">deepseek-search-skill</a> 修了结果透传 ANSI/控制字符的问题，并给响应体加了 2 MiB 硬上限；<a href="https://github.com/ai4icer/ic-design-agent-skills">ic-design-agent-skills</a> 修了彩色 ANSI 日志漏检 Error/Warning 的解析 bug。都是小修复，但都带离线测试（17/17、14/14 通过），公开仓库的维护标准是真实改进加测试，不刷空提交。</p>
+<p><a href="https://github.com/ai4icer/ic-agent-skills/tree/main/skills/deepseek-search">deepseek-search-skill</a> 修了结果透传 ANSI/控制字符的问题，并给响应体加了 2 MiB 硬上限；<a href="https://github.com/ai4icer/ic-agent-skills">ic-design-agent-skills</a> 修了彩色 ANSI 日志漏检 Error/Warning 的解析 bug。都是小修复，但都带离线测试（17/17、14/14 通过），公开仓库的维护标准是真实改进加测试，不刷空提交。</p>
 <h2>学 HarnessAMS：AMS 设计 harness 的另一种形态</h2>
 <p>最近系统学习了开源的 HarnessAMS 与 SmartAnaSim（MIT）：不自动化 GUI、把点工具 CLI 化、agent 在 Virtuoso 外编排不占 license、网表预检五族、psfascii 解析、S 参数提取、扫描契约与轮询语义。已在本机隔离环境把宿主跑起来、接上云端模型路由、用合成网表跑通最小闭环（预检 0 error，模型算出的截止频率与手算一致）。可借鉴的模块列了 24 条移植清单，按优先级逐步搬进自己的 BLE 收发机 harness。方法论一句话：确定性环节全工具化，模型只编排，门禁机器可查。</p>
 <h2>接下来</h2>
